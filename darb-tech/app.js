@@ -873,6 +873,20 @@ function initHeaderScroll() {
   onScroll();
 }
 
+function initTouchNav() {
+  if (!window.matchMedia('(hover: none)').matches) return;
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('.has-drop > a, .has-fly > a');
+    document.querySelectorAll('.nav-item.open').forEach((n) => { if (!a || !n.contains(a)) n.classList.remove('open'); });
+    if (!a) return;
+    const item = a.closest('.nav-item');
+    if (item.classList.contains('open')) return; // الضغطة الثانية: تابع للرابط الطبيعي
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    item.classList.add('open');
+  }, true);
+}
+
 /* ================= التهيئة ================= */
 function init() {
   const params = new URLSearchParams(window.location.search);
@@ -894,6 +908,7 @@ function init() {
   initReveal();
   initCounters();
   initHeaderScroll();
+  initTouchNav();
 
   el('cartBtn').addEventListener('click', openCart);
   el('closeCartBtn').addEventListener('click', closeCart);

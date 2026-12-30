@@ -885,3 +885,31 @@ section[id], footer[id] { scroll-margin-top: 84px; }
 
 .nav-links a.active { color: var(--sky); }
 .nav-links a.active::after { width: 100%; }
+
+/* ===== إصلاح القوائم المنسدلة (اتجاه موحّد لليسار + دعم لمس/تركيز) ===== */
+.navbar, .nav-in, .nav-links, .nav-item { overflow: visible; }
+.has-drop:focus-within > .drop, .has-fly:focus-within > .drop,
+.has-drop.open > .drop, .has-fly.open > .drop { opacity: 1; visibility: visible; }
+.has-drop.open > .drop:not(.fly), .has-drop:focus-within > .drop:not(.fly) { transform: translate(50%, 0); }
+.drop.fly { inset-inline-start: calc(100% + 10px); inset-inline-end: auto; transform: translate(-10px, 0); }
+.drop.fly::before { inset-inline-start: -12px; inset-inline-end: auto; }
+.has-fly:hover > .drop.fly, .has-fly:focus-within > .drop.fly, .has-fly.open > .drop.fly { transform: translate(0, 0); }
+
+/* ===== بانر ابني تجميعتك (صفحة المتجر) ===== */
+.build-cta {
+  display: flex; align-items: center; gap: 18px; margin-bottom: 26px;
+  padding: 18px 24px; color: #fff; text-decoration: none;
+  background: linear-gradient(120deg, #0030c9, #0a6cff 60%, #25a9ff);
+  clip-path: var(--chamfer-sm); transition: .25s;
+}
+.build-cta:hover { transform: translateY(-3px); }
+.build-cta-ic {
+  width: 56px; height: 56px; flex: none; display: flex; align-items: center; justify-content: center;
+  border: 2px solid rgba(255,255,255,.7); border-radius: 14px; color: #fff;
+}
+.build-cta-ic svg { width: 30px; height: 30px; }
+.build-cta-tx { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.build-cta-tx strong { font-size: 21px; font-weight: 900; }
+.build-cta-tx small { font-size: 13.5px; color: #cfe6ff; font-weight: 600; line-height: 1.7; }
+.build-btn { flex: none; background: #fff; color: #0030c9; font-weight: 900; padding: 11px 22px; clip-path: var(--chamfer-sm); }
+@media (max-width: 640px) { .build-cta { flex-wrap: wrap; } .build-btn { margin-inline-start: auto; } }
