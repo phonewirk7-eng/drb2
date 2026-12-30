@@ -12,113 +12,279 @@
 <body>
 
     <!-- ===== الشريط العلوي ===== -->
-    <header class="navbar">
-        <a class="brand" href="#top">
-            <span class="brand-logo" aria-hidden="true">
-                <svg viewBox="0 0 275 207" fill="currentColor"><polygon points="2,2 125,2 128,141 68,205 60,64 3,64"/><polygon points="145,2 275,12 146,128"/></svg>
-            </span>
-            <span class="brand-text">
-                <strong>درب تقنية</strong>
-                <small>للحاسبات وأنظمة الحماية</small>
-            </span>
-        </a>
-        <nav class="nav-links">
-            <a href="#store">المتجر</a>
-            <a href="#builder">تجميعة PC</a>
-            <a href="#reservations">حجوزاتي</a>
-        </nav>
-        <div class="nav-actions">
-            <button class="icon-btn" id="cartBtn" aria-label="سلة التسوق">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                <span class="cart-count" id="cartCount">0</span>
-            </button>
-            <div id="authArea"></div>
+    <div class="utilbar">
+        <div class="wrap util-in">
+            <span>بنغازي — شارع دبي</span>
+            <span class="util-sep">•</span>
+            <span>السبت إلى الخميس · 9:00 — 20:00</span>
+            <span class="util-sep hide-m">•</span>
+            <span class="hide-m">توصيل لجميع المدن الليبية</span>
+            <span class="util-phone" dir="ltr">091-234-5678</span>
+        </div>
+    </div>
+
+    <!-- ===== الترويسة ===== -->
+    <header class="navbar" id="mainHeader">
+        <div class="wrap nav-in">
+            <a class="brand" href="#top">
+                <span class="brand-logo" aria-hidden="true">
+                    <svg viewBox="0 0 275 207" fill="currentColor"><polygon points="2,2 125,2 128,141 68,205 60,64 3,64"/><polygon points="145,2 275,12 146,128"/></svg>
+                </span>
+                <span class="brand-text">
+                    <strong>درب تقنية</strong>
+                    <small>DARB TECHNA · بنغازي</small>
+                </span>
+            </a>
+            <nav class="nav-links">
+                <a href="#store"><i>01</i>المعروض</a>
+                <a href="#services"><i>02</i>خدماتنا</a>
+                <a href="#builder"><i>03</i>التجميعة</a>
+                <a href="#reservations"><i>04</i>حجوزاتي</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="cart-btn" id="cartBtn" aria-label="سلة التسوق">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <div id="authArea"></div>
+            </div>
         </div>
     </header>
 
-    <!-- ===== الواجهة الرئيسية ===== -->
+    <!-- ===== الواجهة ===== -->
     <section class="hero" id="top">
-        <div class="hero-inner">
-            <div class="hero-brand">
-                <svg class="hero-logo" viewBox="0 0 275 207" fill="currentColor" role="img" aria-label="شعار درب تقنية"><polygon points="2,2 125,2 128,141 68,205 60,64 3,64"/><polygon points="145,2 275,12 146,128"/></svg>
-                <div class="hero-company">شركة درب تقنية</div>
-                <div class="hero-sub">للحاسبات وأنظمة الحماية</div>
+        <div class="hero-mark" aria-hidden="true">
+            <svg viewBox="0 0 275 207" fill="currentColor"><polygon points="2,2 125,2 128,141 68,205 60,64 3,64"/><polygon points="145,2 275,12 146,128"/></svg>
+        </div>
+        <div class="wrap hero-grid">
+            <div class="hero-copy">
+                <p class="kicker rv"><span class="kicker-line"></span> متجر حواسب وأنظمة حماية — بنغازي</p>
+                <h1 class="rv" style="--d:.08s">تقنيتك على<br><span class="slash-u">الدرب الصحيح</span></h1>
+                <p class="hero-sub rv" style="--d:.16s">جهّز حاسوبك بقطع أصلية وبسعر منافس، واحمِ بيتك ومحلك بكاميرات تُركّب وتشتغل من أول يوم. احجز الآن بعربون <b>20%</b> فقط — والباقي تدفعه عند الاستلام.</p>
+                <div class="hero-actions rv" style="--d:.24s">
+                    <a class="btn btn-ink" href="#store">تصفح المعروض
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4M10 5l-7 7 7 7"/></svg>
+                    </a>
+                    <a class="btn btn-line" href="#builder">ابنِ تجميعتك بنفسك</a>
+                </div>
+                <div class="hero-stats rv" style="--d:.32s">
+                    <div class="hstat">
+                        <strong><span class="count" data-to="850">0</span><span class="plus">+</span></strong>
+                        <small>عميل يثق فينا</small>
+                    </div>
+                    <div class="hstat">
+                        <strong><span class="count" data-to="300">0</span><span class="plus">+</span></strong>
+                        <small>كاميرا مركّبة وتشتغل</small>
+                    </div>
+                    <div class="hstat">
+                        <strong><span class="count" data-to="9">0</span></strong>
+                        <small>سنوات في السوق</small>
+                    </div>
+                </div>
             </div>
-            <span class="hero-tag">متجر تقني متكامل</span>
-            <h1>تجميعات احترافية<br>وأنظمة حماية متكاملة</h1>
-            <p>حواسب جاهزة، تجميعات PC تُبنى حسب طلبك، وكاميرات مراقبة بأحدث التقنيات — احجز الآن وادفع عربون 20% فقط.</p>
-            <div class="hero-actions">
-                <a class="btn btn-primary" href="#store">تصفح المتجر</a>
-                <a class="btn btn-ghost" href="#builder">ابنِ تجميعتك</a>
-            </div>
-            <div class="hero-features">
-                <div>🛡️ ضمان معتمد</div>
-                <div>🚚 توصيل سريع</div>
-                <div>💳 حجز بعربون 20%</div>
-                <div>🔧 دعم فني متواصل</div>
+
+            <div class="hero-side">
+                <!-- تذكرة طلبية توضيحية -->
+                <div class="ticket rv" style="--d:.2s">
+                    <div class="ticket-head">
+                        <span class="ticket-logo" aria-hidden="true">
+                            <svg viewBox="0 0 275 207" fill="currentColor"><polygon points="2,2 125,2 128,141 68,205 60,64 3,64"/><polygon points="145,2 275,12 146,128"/></svg>
+                        </span>
+                        <div>
+                            <strong>طلبية اليوم</strong>
+                            <small>DRB-2049 · بنغازي</small>
+                        </div>
+                    </div>
+                    <ul class="ticket-rows">
+                        <li><span>حاسوب محمول HP Pavilion</span><b>2,850 د.ل</b></li>
+                        <li><span>كاميرا IP خارجية 4K × 2</span><b>840 د.ل</b></li>
+                        <li><span>تركيب وضبط الكاميرات</span><b>مجاني</b></li>
+                    </ul>
+                    <div class="ticket-total">
+                        <div class="t-row"><span>الإجمالي</span><b>3,690 د.ل</b></div>
+                        <div class="t-row accent"><span>العربون 20%</span><b>738 د.ل</b></div>
+                        <div class="t-row"><span>الباقي عند الاستلام</span><b>2,952 د.ل</b></div>
+                    </div>
+                    <div class="stamp">تم الحجز ✓</div>
+                    <div class="barcode" aria-hidden="true"></div>
+                    <p class="ticket-foot">هكّي يبدو حجزك عندنا — واضح من أول سطر.</p>
+                </div>
+
+                <div class="badge-spin" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" class="spin-svg">
+                        <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+                        <text><textPath href="#circ">DARB TECHNA • BENGHAZI • EST. 2017 • </textPath></text>
+                    </svg>
+                    <span class="badge-core">
+                        <svg viewBox="0 0 275 207" fill="currentColor"><polygon points="2,2 125,2 128,141 68,205 60,64 3,64"/><polygon points="145,2 275,12 146,128"/></svg>
+                    </span>
+                </div>
+
+                <div class="chip chip-a">كاميرات 4K — رؤية ليلية بالألوان</div>
+                <div class="chip chip-b">تجميعتك جاهزة خلال 48 ساعة</div>
             </div>
         </div>
     </section>
+
+    <!-- ===== شريط متحرك ===== -->
+    <div class="marquee" dir="ltr" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
 
     <!-- ===== المتجر ===== -->
     <section class="section" id="store">
-        <div class="section-head">
-            <h2>المتجر</h2>
-            <p>حواسب وكاميرات مراقبة مختارة بعناية</p>
+        <div class="wrap">
+            <div class="sec-head rv">
+                <span class="sec-num">01</span>
+                <div class="sec-title">
+                    <h2>المعروض عندنا</h2>
+                    <p>حواسب وكاميرات أصلية، بضمان واضح وسعر نهائي — بلا مفاجآت.</p>
+                </div>
+                <div class="tabs" id="categoryTabs">
+                    <button class="tab active" data-filter="all">الكل</button>
+                    <button class="tab" data-filter="computers">حواسب</button>
+                    <button class="tab" data-filter="cameras">كاميرات مراقبة</button>
+                </div>
+            </div>
+            <div class="grid" id="productsGrid"></div>
         </div>
-        <div class="tabs" id="categoryTabs">
-            <button class="tab active" data-filter="all">الكل</button>
-            <button class="tab" data-filter="computers">💻 حواسب</button>
-            <button class="tab" data-filter="cameras">📷 كاميرات مراقبة</button>
+    </section>
+
+    <!-- ===== خدماتنا / من الورشة ===== -->
+    <section class="band" id="services">
+        <div class="wrap">
+            <div class="sec-head light rv">
+                <span class="sec-num ghost">02</span>
+                <div class="sec-title">
+                    <h2>من الورشة… لبيتك</h2>
+                    <p>مش بس نبيعوا — نركّبوا، نضبطوا، ونقعدوا جنبك بعد البيع.</p>
+                </div>
+            </div>
+
+            <div class="band-grid">
+                <figure class="photo-card tall rv">
+                    <img src="assets/img/cctv.jpg" alt="تركيب كاميرا مراقبة خارجية في الموقع" loading="lazy">
+                    <figcaption><b>تركيب في الموقع</b><span>كاميرات خارجية تتحمّل شمس بنغازي ومطرها</span></figcaption>
+                </figure>
+                <div class="band-side">
+                    <figure class="photo-card rv" style="--d:.1s">
+                        <img src="assets/img/pc-build.jpg" alt="تجميعة PC بكابلات مرتبة" loading="lazy">
+                        <figcaption><b>تجميعة بكابلات مرتبة</b><span>شكل نظيف وهواء يدخل ويطلع صح</span></figcaption>
+                    </figure>
+                    <figure class="photo-card rv" style="--d:.2s">
+                        <img src="assets/img/bench.jpg" alt="صيانة وترقية في الورشة" loading="lazy">
+                        <figcaption><b>صيانة وترقية</b><span>رام، تخزين، أو جهاز كامل — يتصلّح عندنا</span></figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <div class="services-row">
+                <div class="service rv">
+                    <span class="service-num">01</span>
+                    <h3>تركيب كاميرات</h3>
+                    <p>نركّب ونبرمج ونعلّمك على التطبيق قبل ما نمشوا.</p>
+                </div>
+                <div class="service rv" style="--d:.1s">
+                    <span class="service-num">02</span>
+                    <h3>تجميعات على الطلب</h3>
+                    <p>قطع أصلية وتجميع نظيف على قدّ ميزانيتك واستعمالك.</p>
+                </div>
+                <div class="service rv" style="--d:.2s">
+                    <span class="service-num">03</span>
+                    <h3>صيانة وترقية</h3>
+                    <p>تنظيف وتغيير حراري وزيادة رام وتخزين لجهازك الحالي.</p>
+                </div>
+                <div class="service rv" style="--d:.3s">
+                    <span class="service-num">04</span>
+                    <h3>توصيل ودعم</h3>
+                    <p>نوصلولك لباب الحوش، والدعم الفني يردّ عليك بسرعة.</p>
+                </div>
+            </div>
         </div>
-        <div class="grid" id="productsGrid"></div>
     </section>
 
     <!-- ===== تجميعة PC ===== -->
-    <section class="section section-alt" id="builder">
-        <div class="section-head">
-            <h2>تجميعة PC مخصصة</h2>
-            <p>اختر القطع وسيُحتسب الإجمالي مباشرة</p>
-        </div>
-        <div class="builder-layout">
-            <div class="builder-parts" id="builderParts"></div>
-            <aside class="builder-summary">
-                <h3>ملخص التجميعة</h3>
-                <ul id="buildSummaryList"></ul>
-                <div class="summary-total">
-                    <span>الإجمالي</span>
-                    <strong id="buildTotal">0 د.ل</strong>
+    <section class="builder-sec" id="builder">
+        <div class="wrap">
+            <div class="sec-head light rv">
+                <span class="sec-num ghost">03</span>
+                <div class="sec-title">
+                    <h2>ابنِ جهازك قطعة قطعة</h2>
+                    <p>اختار قطعك وشوف السعر يتحرك قدامك — بلا أسئلة وبلا انتظار.</p>
                 </div>
-                <button class="btn btn-primary btn-block" id="addBuildBtn">أضف التجميعة إلى السلة</button>
-            </aside>
+            </div>
+            <div class="builder-layout">
+                <div class="builder-parts" id="builderParts"></div>
+                <aside class="build-ticket rv" style="--d:.15s">
+                    <div class="bt-head">
+                        <strong>فاتورة التجميعة</strong>
+                        <small>DERB.WORKSHOP · BP-01</small>
+                    </div>
+                    <ul id="buildSummaryList"></ul>
+                    <div class="bt-total">
+                        <span>الإجمالي</span>
+                        <strong id="buildTotal">0 د.ل</strong>
+                    </div>
+                    <p class="bt-note">العربون 20% فقط عند الحجز، والباقي عند الاستلام.</p>
+                    <button class="btn btn-accent btn-block" id="addBuildBtn">أضف التجميعة إلى السلة
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4M10 5l-7 7 7 7"/></svg>
+                    </button>
+                    <div class="barcode light" aria-hidden="true"></div>
+                </aside>
+            </div>
         </div>
     </section>
 
     <!-- ===== حجوزاتي ===== -->
     <section class="section" id="reservations">
-        <div class="section-head">
-            <h2>حجوزاتي</h2>
-            <p>تابع حالة حجوزاتك وعربونك</p>
+        <div class="wrap">
+            <div class="sec-head rv">
+                <span class="sec-num">04</span>
+                <div class="sec-title">
+                    <h2>حجوزاتي</h2>
+                    <p>تابع طلبك والعربون متاعك من مكان واحد.</p>
+                </div>
+            </div>
+            <div id="reservationsList"></div>
         </div>
-        <div id="reservationsList"></div>
     </section>
 
     <!-- ===== التذييل ===== -->
     <footer class="footer">
-        <div class="footer-inner">
-            <div>
-                <div class="footer-brand">
-                    <svg viewBox="0 0 275 207" fill="currentColor" aria-hidden="true"><polygon points="2,2 125,2 128,141 68,205 60,64 3,64"/><polygon points="145,2 275,12 146,128"/></svg>
-                    <strong>درب تقنية</strong>
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <svg viewBox="0 0 275 207" fill="currentColor" aria-hidden="true"><polygon points="2,2 125,2 128,141 68,205 60,64 3,64"/><polygon points="145,2 275,12 146,128"/></svg>
+                        <strong>شركة درب تقنية</strong>
+                    </div>
+                    <p class="footer-about">للحاسبات وأنظمة الحماية — نبيع ونركّب ونخدموا في الصيانة، من قلب بنغازي منذ 2017.</p>
                 </div>
-                <p>للحاسبات وأنظمة الحماية — بنغازي، ليبيا</p>
+                <div class="footer-col">
+                    <h4>تصفح بسرعة</h4>
+                    <a href="#store">المعروض</a>
+                    <a href="#services">خدماتنا</a>
+                    <a href="#builder">التجميعة</a>
+                    <a href="#reservations">حجوزاتي</a>
+                </div>
+                <div class="footer-col">
+                    <h4>تواصل معنا</h4>
+                    <p>شارع دبي، بنغازي — ليبيا</p>
+                    <p dir="ltr" class="ltr">091-234-5678</p>
+                    <p>السبت – الخميس · 9:00 – 20:00</p>
+                </div>
+                <div class="footer-col">
+                    <h4>كيف يمشي الحجز؟</h4>
+                    <p>1 · اختار وش تبي وزيد للسلة</p>
+                    <p>2 · ادفع عربون 20% وارفع الإيصال</p>
+                    <p>3 · الباقي عند الاستلام</p>
+                </div>
             </div>
-            <div class="footer-links">
-                <a href="#store">المتجر</a>
-                <a href="#builder">تجميعة PC</a>
-                <a href="#reservations">حجوزاتي</a>
+            <div class="footer-bottom">
+                <p>© 2026 درب تقنية — بنغازي، ليبيا. جميع الحقوق محفوظة.</p>
+                <p class="demo-note" id="demoNote"></p>
             </div>
-            <p class="demo-note" id="demoNote"></p>
+            <div class="footer-giant" aria-hidden="true">درب تقنية</div>
         </div>
     </footer>
 
@@ -135,7 +301,7 @@
                 <span>الإجمالي</span>
                 <strong id="cartTotal">0 د.ل</strong>
             </div>
-            <button class="btn btn-primary btn-block" id="checkoutBtn">إتمام الحجز</button>
+            <button class="btn btn-ink btn-block" id="checkoutBtn">إتمام الحجز</button>
         </div>
     </aside>
 
@@ -159,10 +325,10 @@
                 <div class="checkout-summary" id="checkoutSummary"></div>
                 <label class="upload-box" id="uploadBox">
                     <input type="file" id="receiptInput" accept="image/*" hidden>
-                    <span id="uploadHint">📎 أرفق صورة إيصال التحويل المصرفي (العربون 20%)</span>
+                    <span id="uploadHint">أرفق صورة إيصال التحويل المصرفي (العربون 20%)</span>
                     <img id="receiptPreview" alt="معاينة الإيصال" hidden>
                 </label>
-                <button type="submit" class="btn btn-primary btn-block">تأكيد الحجز</button>
+                <button type="submit" class="btn btn-ink btn-block">تأكيد الحجز</button>
             </form>
         </div>
     </div>

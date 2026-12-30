@@ -20,58 +20,92 @@ if (!IS_DEMO && window.supabase) {
 }
 const DEMO = IS_DEMO || !supabaseClient;
 
+/* ================= رسومات المخططات (SVG خطية) ================= */
+const ART_PATHS = {
+  laptop: '<rect x="30" y="13" width="60" height="43" rx="3"/><path d="M38 21h44v27H38z"/><path d="M20 64h80l8 12H12z"/><path d="M52 70h16"/>',
+  desktop: '<rect x="12" y="15" width="56" height="41" rx="3"/><path d="M21 24h38v23H21z"/><path d="M40 56v9M28 71h24"/><rect x="80" y="13" width="27" height="62" rx="3"/><circle cx="93.5" cy="26" r="3.2"/><path d="M87 40h13M87 49h13M87 58h9"/>',
+  bullet: '<rect x="14" y="30" width="54" height="27" rx="8"/><circle cx="70" cy="43.5" r="12.5"/><circle cx="70" cy="43.5" r="5"/><path d="M34 57v13M22 76h34M22 70l-4 6M34 70v6M46 70l4 6"/><path d="M92 33a15 15 0 0 1 0 21M100 27a23 23 0 0 1 0 33"/>',
+  dome: '<path d="M56 14v10"/><path d="M40 14h32"/><path d="M28 56a28 28 0 0 1 56 0"/><rect x="20" y="56" width="72" height="11" rx="3"/><circle cx="56" cy="51" r="8"/><path d="M20 77h72"/>',
+  ptz: '<path d="M16 18h36"/><path d="M52 18v12"/><circle cx="56" cy="48" r="19"/><circle cx="56" cy="48" r="7.5"/><rect x="40" y="65" width="32" height="8" rx="2"/><path d="M86 34a15 15 0 0 1 0 28M95 28a23 23 0 0 1 0 40"/>',
+  recorder: '<rect x="15" y="27" width="90" height="42" rx="4"/><circle cx="29" cy="48" r="5.5"/><path d="M45 39h48M45 49h30M45 59h40"/><path d="M25 69v7M95 69v7"/>',
+  kit: '<rect x="14" y="15" width="32" height="17" rx="6"/><circle cx="48" cy="23.5" r="6.5"/><rect x="74" y="15" width="32" height="17" rx="6"/><circle cx="72" cy="23.5" r="6.5"/><rect x="22" y="50" width="76" height="28" rx="3"/><path d="M32 60h40M32 69h26"/><circle cx="90" cy="64" r="3"/>',
+};
+const PART_PATHS = {
+  cpu: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><rect x="10.2" y="10.2" width="3.6" height="3.6"/><path d="M9.5 7V3.8M14.5 7V3.8M9.5 20.2V17M14.5 20.2V17M7 9.5H3.8M7 14.5H3.8M20.2 9.5H17M20.2 14.5H17"/>',
+  board: '<rect x="3.5" y="4" width="17" height="16" rx="1"/><path d="M7 8.5h6M7 12h10M7 15.5h4"/><circle cx="17" cy="8.5" r="1.4"/>',
+  ram: '<rect x="3" y="8.5" width="18" height="7.5"/><path d="M6 16v2.6M10 16v2.6M14 16v2.6M18 16v2.6"/><path d="M6.5 12.2h3.4M12.5 12.2h3.4"/>',
+  gpu: '<rect x="3" y="8" width="18" height="8.5" rx="1"/><circle cx="9" cy="12.2" r="2.6"/><path d="M15 10.4h4M15 14h4M6.5 16.5v2M10 16.5v2"/>',
+  ssd: '<rect x="4" y="6.5" width="16" height="10.5" rx="1"/><path d="M7.5 11.8h8"/><path d="M7 17v2.4M11 17v2.4M15 17v2.4"/>',
+  psu: '<rect x="4" y="5.5" width="16" height="13" rx="1"/><path d="M13.2 8l-2.8 3.8h2.9L10.6 16"/>',
+  case: '<rect x="7" y="3" width="10.5" height="18" rx="1"/><rect x="10" y="5.8" width="4.5" height="5.5"/><circle cx="12.2" cy="16.8" r="1.7"/>',
+  cooling: '<circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="1.9"/><path d="M12 10.2c.2-2.6 1.8-4.4 4.2-4.8M13.8 12c2.6-.2 4.4 1.8 4.8 4.2M12 13.8c-.2 2.6-1.8 4.4-4.2 4.8M10.2 12c-2.6.2-4.4-1.8-4.8-4.2"/>',
+};
+const PLUS_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+
+function artSvg(key) {
+  return `<svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ART_PATHS[key] || ART_PATHS.laptop}</svg>`;
+}
+function partSvg(key) {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PART_PATHS[key] || ''}</svg>`;
+}
+function svgIcon(key) {
+  if (ART_PATHS[key]) return artSvg(key);
+  if (PART_PATHS[key]) return partSvg(key);
+  return `<span>${esc(key || '•')}</span>`; // توافق مع سلة قديمة مخزنة بإيموجي
+}
+
 /* ================= البيانات ================= */
 const PRODUCTS = [
-  { id: 'p1', name: 'حاسوب محمول HP Pavilion 15', category: 'computers', price: 2850, icon: '💻', badge: 'الأكثر مبيعاً', desc: 'Intel Core i5 · رام 16GB · SSD 512GB · شاشة 15.6 بوصة FHD' },
-  { id: 'p2', name: 'حاسوب محمول Lenovo IdeaPad Slim 3', category: 'computers', price: 2200, icon: '💻', desc: 'AMD Ryzen 5 · رام 8GB · SSD 512GB · شاشة 15.6 بوصة FHD' },
-  { id: 'p3', name: 'حاسوب مكتبي Dell OptiPlex 7010', category: 'computers', price: 3100, icon: '🖥️', badge: 'للأعمال', desc: 'Intel Core i5-12400 · رام 16GB · SSD 1TB' },
-  { id: 'p4', name: 'حاسوب مكتبي HP ProDesk 400 G7', category: 'computers', price: 1650, icon: '🖥️', desc: 'Intel Core i3 · رام 8GB · SSD 256GB' },
-  { id: 'p5', name: 'كاميرا IP خارجية 4K', category: 'cameras', price: 420, icon: '📷', badge: 'جديد', desc: 'دقة 4K · رؤية ليلية بالألوان · مقاومة للماء IP67' },
-  { id: 'p6', name: 'كاميرا لاسلكية WiFi داخلية', category: 'cameras', price: 260, icon: '📹', desc: 'اتصال WiFi · تطبيق جوال · كشف حركة وتنبيه فوري' },
-  { id: 'p7', name: 'نظام مراقبة 4 كاميرات + جهاز DVR', category: 'cameras', price: 1850, icon: '🎥', badge: 'عرض خاص', desc: '4 كاميرات 1080p · جهاز تسجيل 4 قنوات · هارد 1TB' },
-  { id: 'p8', name: 'كاميرا PTZ متحركة 360°', category: 'cameras', price: 680, icon: '📷', desc: 'دوران 360° · تقريب بصري · تتبع تلقائي للحركة' },
-  { id: 'p9', name: 'جهاز تسجيل NVR — 8 قنوات', category: 'cameras', price: 1150, icon: '💾', desc: 'تسجيل 8 قنوات IP · دعم حتى 4K · منفذ HDMI' },
+  { id: 'p1', name: 'حاسوب محمول HP Pavilion 15', category: 'computers', price: 2850, art: 'laptop', badge: 'الأكثر مبيعاً', desc: 'Intel Core i5 · رام 16GB · SSD 512GB · شاشة 15.6 بوصة FHD' },
+  { id: 'p2', name: 'حاسوب محمول Lenovo IdeaPad Slim 3', category: 'computers', price: 2200, art: 'laptop', desc: 'AMD Ryzen 5 · رام 8GB · SSD 512GB · شاشة 15.6 بوصة FHD' },
+  { id: 'p3', name: 'حاسوب مكتبي Dell OptiPlex 7010', category: 'computers', price: 3100, art: 'desktop', badge: 'للأعمال', desc: 'Intel Core i5-12400 · رام 16GB · SSD 1TB' },
+  { id: 'p4', name: 'حاسوب مكتبي HP ProDesk 400 G7', category: 'computers', price: 1650, art: 'desktop', desc: 'Intel Core i3 · رام 8GB · SSD 256GB' },
+  { id: 'p5', name: 'كاميرا IP خارجية 4K', category: 'cameras', price: 420, art: 'bullet', badge: 'جديد', desc: 'دقة 4K · رؤية ليلية بالألوان · مقاومة للماء IP67' },
+  { id: 'p6', name: 'كاميرا لاسلكية WiFi داخلية', category: 'cameras', price: 260, art: 'dome', desc: 'اتصال WiFi · تطبيق جوال · كشف حركة وتنبيه فوري' },
+  { id: 'p7', name: 'نظام مراقبة 4 كاميرات + جهاز DVR', category: 'cameras', price: 1850, art: 'kit', badge: 'عرض خاص', desc: '4 كاميرات 1080p · جهاز تسجيل 4 قنوات · هارد 1TB' },
+  { id: 'p8', name: 'كاميرا PTZ متحركة 360°', category: 'cameras', price: 680, art: 'ptz', desc: 'دوران 360° · تقريب بصري · تتبع تلقائي للحركة' },
+  { id: 'p9', name: 'جهاز تسجيل NVR — 8 قنوات', category: 'cameras', price: 1150, art: 'recorder', desc: 'تسجيل 8 قنوات IP · دعم حتى 4K · منفذ HDMI' },
 ];
 
 const PART_CATEGORIES = [
-  { key: 'cpu', label: 'المعالج', icon: '🧠', options: [
+  { key: 'cpu', label: 'المعالج', icon: 'cpu', options: [
     { id: 'cpu1', name: 'Intel Core i5-12400F', price: 850 },
     { id: 'cpu2', name: 'Intel Core i7-13700F', price: 1450 },
     { id: 'cpu3', name: 'AMD Ryzen 5 7600', price: 1100 },
     { id: 'cpu4', name: 'AMD Ryzen 7 7800X3D', price: 1950 },
   ]},
-  { key: 'motherboard', label: 'اللوحة الأم', icon: '🔌', options: [
+  { key: 'motherboard', label: 'اللوحة الأم', icon: 'board', options: [
     { id: 'mb1', name: 'B660M DDR4', price: 620 },
     { id: 'mb2', name: 'B760 Tomahawk DDR5', price: 890 },
     { id: 'mb3', name: 'X670E DDR5', price: 1350 },
   ]},
-  { key: 'ram', label: 'الذاكرة (RAM)', icon: '💾', options: [
+  { key: 'ram', label: 'الذاكرة (RAM)', icon: 'ram', options: [
     { id: 'ram1', name: '16GB DDR4 3200MHz', price: 280 },
     { id: 'ram2', name: '32GB DDR4 3200MHz', price: 520 },
     { id: 'ram3', name: '32GB DDR5 6000MHz', price: 780 },
   ]},
-  { key: 'gpu', label: 'كرت الشاشة', icon: '🎮', options: [
+  { key: 'gpu', label: 'كرت الشاشة', icon: 'gpu', options: [
     { id: 'gpu1', name: 'RTX 3060 12GB', price: 1450 },
     { id: 'gpu2', name: 'RTX 4060 8GB', price: 1850 },
     { id: 'gpu3', name: 'RX 7700 XT 12GB', price: 2200 },
     { id: 'gpu4', name: 'RTX 4070 12GB', price: 2900 },
   ]},
-  { key: 'storage', label: 'التخزين', icon: '🗄️', options: [
+  { key: 'storage', label: 'التخزين', icon: 'ssd', options: [
     { id: 'ssd1', name: 'SSD 500GB NVMe', price: 240 },
     { id: 'ssd2', name: 'SSD 1TB NVMe', price: 420 },
     { id: 'hdd1', name: 'HDD 2TB', price: 310 },
   ]},
-  { key: 'psu', label: 'مزود الطاقة', icon: '⚡', options: [
+  { key: 'psu', label: 'مزود الطاقة', icon: 'psu', options: [
     { id: 'psu1', name: '550W Bronze', price: 260 },
     { id: 'psu2', name: '650W Gold', price: 380 },
     { id: 'psu3', name: '750W Gold', price: 520 },
   ]},
-  { key: 'case', label: 'الصندوق', icon: '📦', options: [
+  { key: 'case', label: 'الصندوق', icon: 'case', options: [
     { id: 'case1', name: 'صندوق زجاجي RGB', price: 290 },
     { id: 'case2', name: 'Mid-Tower أسود', price: 350 },
     { id: 'case3', name: 'Full-Tower فاخر', price: 550 },
   ]},
-  { key: 'cooling', label: 'التبريد', icon: '❄️', options: [
+  { key: 'cooling', label: 'التبريد', icon: 'cooling', options: [
     { id: 'cool1', name: 'تبريد هوائي', price: 120 },
     { id: 'cool2', name: 'تبريد مائي 240mm', price: 450 },
   ]},
@@ -88,6 +122,8 @@ const STATUS_LABELS = {
   completed: 'مكتمل',
   cancelled: 'ملغي',
 };
+
+const MARQUEE_ITEMS = ['تجميعات PC مخصصة', 'كاميرات مراقبة 4K', 'تركيب وتشغيل في الموقع', 'صيانة وترقية الأجهزة', 'ضمان معتمد', 'توصيل لباب الحوش', 'عربون 20% فقط'];
 
 /* ================= الحالة ================= */
 const store = {
@@ -121,26 +157,37 @@ function toast(msg) {
 function renderProducts() {
   const grid = el('productsGrid');
   const list = PRODUCTS.filter((p) => activeFilter === 'all' || p.category === activeFilter);
-  grid.innerHTML = list.map((p) => `
-    <article class="product-card">
-      <div class="product-icon">${p.icon}${p.badge ? `<span class="badge">${p.badge}</span>` : ''}</div>
-      <div class="product-body">
-        <h3>${p.name}</h3>
-        <p>${p.desc}</p>
-        <div class="product-foot">
+  grid.innerHTML = list.map((p, i) => {
+    const sku = 'DT-' + (101 + PRODUCTS.findIndex((x) => x.id === p.id));
+    return `
+    <article class="product-card" style="--d:${(i % 4) * 0.07}s">
+      <div class="pc-art">
+        ${artSvg(p.art)}
+        ${p.badge ? `<span class="pc-badge">${p.badge}</span>` : ''}
+        <span class="pc-sku">${sku}</span>
+      </div>
+      <div class="pc-body">
+        <h3>${esc(p.name)}</h3>
+        <p class="pc-desc">${esc(p.desc)}</p>
+        <div class="pc-foot">
           <strong class="price">${fmt(p.price)}</strong>
-          <button class="btn btn-primary btn-sm" onclick="addToCart('${p.id}')">أضف إلى السلة</button>
+          <button class="add-btn btn-primary" onclick="addToCart('${p.id}')">${PLUS_SVG} أضف للسلة</button>
         </div>
       </div>
-    </article>`).join('');
+    </article>`;
+  }).join('');
 }
 
 /* ================= تجميعة PC ================= */
 function renderBuilder() {
   const wrap = el('builderParts');
-  wrap.innerHTML = PART_CATEGORIES.map((cat) => `
-    <div class="part-row">
-      <label>${cat.icon} ${cat.label}</label>
+  wrap.innerHTML = PART_CATEGORIES.map((cat, idx) => `
+    <div class="part-row" style="--d:${idx * 0.05}s">
+      <div class="part-top">
+        <span class="part-idx">${String(idx + 1).padStart(2, '0')}</span>
+        <span class="part-ic">${partSvg(cat.icon)}</span>
+        <label>${cat.label}</label>
+      </div>
       <select data-cat="${cat.key}">
         ${cat.options.map((o) => `<option value="${o.id}">${o.name} — ${fmt(o.price)}</option>`).join('')}
       </select>
@@ -161,10 +208,14 @@ function getBuildSelection() {
 function updateBuildTotal() {
   const sel = getBuildSelection();
   const total = Object.values(sel).reduce((a, o) => a + o.price, 0);
-  el('buildTotal').textContent = fmt(total);
+  const totalEl = el('buildTotal');
+  totalEl.textContent = fmt(total);
+  totalEl.classList.remove('pop');
+  void totalEl.offsetWidth; // إعادة تشغيل حركة النبضة
+  totalEl.classList.add('pop');
   el('buildSummaryList').innerHTML = Object.entries(sel).map(([k, o]) => {
     const cat = PART_CATEGORIES.find((c) => c.key === k);
-    return `<li><span>${cat.label}: ${o.name}</span><strong>${fmt(o.price)}</strong></li>`;
+    return `<li><span>${cat.label}: ${o.name}</span><b>${fmt(o.price)}</b></li>`;
   }).join('');
   return { sel, total };
 }
@@ -175,7 +226,7 @@ function addBuildToCart() {
   const key = 'build-' + Object.values(sel).map((o) => o.id).join('-');
   const found = cart.find((i) => i.key === key);
   if (found) found.qty++;
-  else cart.push({ key, name: 'تجميعة PC مخصصة', price: total, qty: 1, icon: '🖥️', details });
+  else cart.push({ key, name: 'تجميعة PC مخصصة', price: total, qty: 1, icon: 'desktop', details });
   saveCart(); renderCart();
   toast('تمت إضافة التجميعة إلى السلة ✓');
   openCart();
@@ -189,7 +240,7 @@ function addToCart(id) {
   const p = PRODUCTS.find((x) => x.id === id);
   const found = cart.find((i) => i.key === id);
   if (found) found.qty++;
-  else cart.push({ key: id, name: p.name, price: p.price, qty: 1, icon: p.icon, details: [p.desc] });
+  else cart.push({ key: id, name: p.name, price: p.price, qty: 1, icon: p.art, details: [p.desc] });
   saveCart(); renderCart();
   toast('تمت الإضافة إلى السلة ✓');
 }
@@ -211,11 +262,11 @@ function renderCart() {
   el('cartCount').textContent = cart.reduce((a, i) => a + i.qty, 0);
   const box = el('cartItems');
   if (!cart.length) {
-    box.innerHTML = '<p class="empty">السلة فارغة 🛒</p>';
+    box.innerHTML = '<p class="empty">السلة فارغة — زيد حاجة من المعروض</p>';
   } else {
     box.innerHTML = cart.map((i) => `
       <div class="cart-item">
-        <span class="cart-item-icon">${i.icon}</span>
+        <span class="cart-item-icon">${svgIcon(i.icon)}</span>
         <div class="cart-item-info">
           <strong>${esc(i.name)}</strong>
           <small>${fmt(i.price)}</small>
@@ -251,10 +302,10 @@ function renderAuthArea() {
       <div class="user-chip">
         <span class="avatar">${esc(initials(currentUser.full_name))}</span>
         <span class="user-name">${esc(currentUser.full_name)}</span>
-        <button class="btn btn-ghost btn-sm" onclick="logout()">خروج</button>
+        <button class="btn-out" onclick="logout()">خروج</button>
       </div>`;
   } else {
-    area.innerHTML = `<button class="btn btn-light btn-sm" onclick="openAuth()">دخول عبر Google</button>`;
+    area.innerHTML = `<button class="btn-login" onclick="openAuth()">دخول عبر Google</button>`;
   }
 }
 
@@ -282,7 +333,7 @@ function openAuth() {
       <form id="customAccountForm">
         <label>الاسم الكامل<input id="demoName" required placeholder="اسمك"></label>
         <label>البريد الإلكتروني<input id="demoEmail" type="email" required placeholder="name@gmail.com" dir="ltr"></label>
-        <button class="btn btn-primary btn-block" type="submit">متابعة</button>
+        <button class="btn btn-ink btn-block" type="submit">متابعة</button>
       </form>`;
     el('customAccountForm').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -309,7 +360,7 @@ function demoGoogleLogin(email, name) {
   seedDemoReservationsIfNeeded(user.id);
   closeModal('authModal');
   renderAuthArea(); renderReservations();
-  toast('مرحباً ' + user.full_name + ' 👋');
+  toast('أهلاً بك، ' + user.full_name);
 }
 
 function logout() {
@@ -327,7 +378,7 @@ function renderReservations() {
     box.innerHTML = `
       <div class="empty-box">
         <p>سجّل الدخول عبر Google لعرض حجوزاتك ومتابعتها.</p>
-        <button class="btn btn-primary" onclick="openAuth()">دخول عبر Google</button>
+        <button class="btn btn-ink" onclick="openAuth()">دخول عبر Google</button>
       </div>`;
     return;
   }
@@ -335,25 +386,30 @@ function renderReservations() {
     .filter((r) => r.user_id === currentUser.id)
     .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
   if (!list.length) {
-    box.innerHTML = `<div class="empty-box"><p>لا توجد حجوزات بعد — ابدأ بالتسوق من المتجر 🛍️</p></div>`;
+    box.innerHTML = `<div class="empty-box"><p>لا توجد حجوزات بعد — ابدأ بالتسوق من المعروض</p></div>`;
     return;
   }
-  box.innerHTML = list.map((r) => `
-    <article class="reservation-card">
-      <div class="res-head">
-        <strong>طلب ${esc(r.order_number)}</strong>
-        <span class="status status-${r.status}">${STATUS_LABELS[r.status] || r.status}</span>
+  box.innerHTML = list.map((r, i) => `
+    <article class="res-card reservation-card" style="--d:${i * 0.08}s">
+      <div class="res-main">
+        <div class="res-head">
+          <strong>طلب ${esc(r.order_number)}</strong>
+          <span class="status status-${r.status}">${STATUS_LABELS[r.status] || r.status}</span>
+        </div>
+        <ul class="res-items">
+          ${(r.items || []).map((it) => `<li><span class="ri-ic">${svgIcon(it.icon)}</span><span>${esc(it.name)} × ${it.qty} — ${fmt(it.price * it.qty)}</span></li>`).join('')}
+        </ul>
+        <div class="res-meta">
+          <span>الإجمالي: <strong>${fmt(r.total_amount)}</strong></span>
+          <span>العربون (20%): <strong>${fmt(r.deposit_amount)}</strong></span>
+          <span>المتبقي: <strong>${fmt(r.total_amount - r.deposit_amount)}</strong></span>
+        </div>
+        ${r.receipt_url ? `<a class="receipt-link" href="${r.receipt_url}" target="_blank" rel="noopener">عرض إيصال التحويل المصرفي</a>` : ''}
       </div>
-      <ul class="res-items">
-        ${(r.items || []).map((i) => `<li>${i.icon || '•'} ${esc(i.name)} × ${i.qty} — ${fmt(i.price * i.qty)}</li>`).join('')}
-      </ul>
-      <div class="res-meta">
-        <span>الإجمالي: <strong>${fmt(r.total_amount)}</strong></span>
-        <span>العربون (20%): <strong>${fmt(r.deposit_amount)}</strong></span>
-        <span>المتبقي: <strong>${fmt(r.total_amount - r.deposit_amount)}</strong></span>
-        <span>التاريخ: ${new Date(r.created_at).toLocaleDateString('ar-LY')}</span>
+      <div class="res-stub">
+        <span class="stub-num">${esc(r.order_number)}</span>
+        <span class="stub-state">${new Date(r.created_at).toLocaleDateString('ar-LY')}</span>
       </div>
-      ${r.receipt_url ? `<a class="receipt-link" href="${r.receipt_url}" target="_blank" rel="noopener">🧾 عرض إيصال التحويل المصرفي</a>` : ''}
     </article>`).join('');
 }
 
@@ -365,8 +421,8 @@ function seedDemoReservationsIfNeeded(userId) {
       order_number: 'DRB-DEMO001', user_id: userId,
       customer_name: currentUser.full_name, customer_phone: '0912345678',
       items: [
-        { name: 'كاميرا IP خارجية 4K', price: 420, qty: 2, icon: '📷', details: [] },
-        { name: 'جهاز تسجيل NVR — 8 قنوات', price: 1150, qty: 1, icon: '💾', details: [] },
+        { name: 'كاميرا IP خارجية 4K', price: 420, qty: 2, icon: 'bullet', details: [] },
+        { name: 'جهاز تسجيل NVR — 8 قنوات', price: 1150, qty: 1, icon: 'recorder', details: [] },
       ],
       total_amount: 1990, deposit_amount: 398, receipt_url: null,
       status: 'confirmed', created_at: new Date(now - 86400000 * 2).toISOString(),
@@ -375,7 +431,7 @@ function seedDemoReservationsIfNeeded(userId) {
       order_number: 'DRB-DEMO002', user_id: userId,
       customer_name: currentUser.full_name, customer_phone: '0912345678',
       items: [
-        { name: 'تجميعة PC مخصصة', price: 3420, qty: 1, icon: '🖥️', details: ['المعالج: Intel Core i5-12400F', 'كرت الشاشة: RTX 4060 8GB'] },
+        { name: 'تجميعة PC مخصصة', price: 3420, qty: 1, icon: 'desktop', details: ['المعالج: Intel Core i5-12400F', 'كرت الشاشة: RTX 4060 8GB'] },
       ],
       total_amount: 3420, deposit_amount: 684, receipt_url: null,
       status: 'pending_deposit', created_at: new Date(now - 3600000 * 5).toISOString(),
@@ -386,7 +442,7 @@ function seedDemoReservationsIfNeeded(userId) {
 
 /* ================= إتمام الحجز ================= */
 function openCheckout() {
-  if (!cart.length) { toast('السلة فارغة — أضف منتجات أولاً 🛒'); return; }
+  if (!cart.length) { toast('السلة فارغة — أضف منتجات أولاً'); return; }
   if (!currentUser) {
     closeCart(); openAuth();
     toast('سجّل الدخول أولاً عبر Google');
@@ -395,7 +451,7 @@ function openCheckout() {
   const total = cartTotal();
   const deposit = round2(total * 0.2);
   el('checkoutSummary').innerHTML = `
-    <ul>${cart.map((i) => `<li><span>${i.icon} ${esc(i.name)} × ${i.qty}</span><strong>${fmt(i.price * i.qty)}</strong></li>`).join('')}</ul>
+    <ul>${cart.map((i) => `<li><span><span class="cs-ic">${svgIcon(i.icon)}</span>${esc(i.name)} × ${i.qty}</span><strong>${fmt(i.price * i.qty)}</strong></li>`).join('')}</ul>
     <div class="cs-row"><span>إجمالي القطع</span><strong>${fmt(total)}</strong></div>
     <div class="cs-row highlight"><span>العربون المطلوب (20%)</span><strong>${fmt(deposit)}</strong></div>
     <div class="cs-row"><span>المتبقي عند الاستلام</span><strong>${fmt(total - deposit)}</strong></div>`;
@@ -403,7 +459,7 @@ function openCheckout() {
   receiptDataUrl = null;
   el('receiptInput').value = '';
   el('receiptPreview').hidden = true;
-  el('uploadHint').textContent = '📎 أرفق صورة إيصال التحويل المصرفي (العربون 20%)';
+  el('uploadHint').textContent = 'أرفق صورة إيصال التحويل المصرفي (العربون 20%)';
   closeCart();
   openModal('checkoutModal');
 }
@@ -433,7 +489,7 @@ function handleReceiptFile(file) {
 
 async function submitReservation(e) {
   e.preventDefault();
-  if (!receiptDataUrl) { toast('أرفق صورة إيصال التحويل المصرفي أولاً 🧾'); return; }
+  if (!receiptDataUrl) { toast('أرفق صورة إيصال التحويل المصرفي أولاً'); return; }
 
   const total = cartTotal();
   const reservation = {
@@ -482,7 +538,8 @@ async function submitReservation(e) {
   closeModal('checkoutModal');
   renderReservations();
   toast('تم إنشاء الحجز ' + reservation.order_number + ' ✓');
-  document.getElementById('reservations').scrollIntoView({ behavior: 'smooth' });
+  const resSec = document.getElementById('reservations');
+  if (resSec && resSec.scrollIntoView) resSec.scrollIntoView({ behavior: 'smooth' });
 }
 
 /* ================= مزامنة Supabase (الوضع الحقيقي) ================= */
@@ -498,6 +555,62 @@ async function syncSupabaseUser(u) {
   renderAuthArea(); renderReservations();
 }
 
+/* ================= الشريط المتحرك والحركة ================= */
+function buildMarquee() {
+  const track = el('marqueeTrack');
+  if (!track) return;
+  const group = `<div class="mq-group">${MARQUEE_ITEMS.map((t) => `<span>${t}</span><span class="mq-star">✦</span>`).join('')}</div>`;
+  track.innerHTML = group + group;
+}
+
+function initReveal() {
+  const items = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach((n) => n.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 });
+  items.forEach((n) => io.observe(n));
+}
+
+function animateCount(node) {
+  const to = Number(node.dataset.to || 0);
+  const render = (v) => { node.textContent = Math.round(v).toLocaleString('en-US'); };
+  if (!('requestAnimationFrame' in window)) { render(to); return; }
+  const dur = 1400;
+  const t0 = performance.now();
+  const tick = (t) => {
+    const p = Math.min(1, (t - t0) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    render(to * eased);
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+function initCounters() {
+  const nodes = document.querySelectorAll('.count');
+  if (!('IntersectionObserver' in window)) { nodes.forEach(animateCount); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) { animateCount(en.target); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.4 });
+  nodes.forEach((n) => io.observe(n));
+}
+
+function initHeaderScroll() {
+  const header = el('mainHeader');
+  if (!header) return;
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+
 /* ================= التهيئة ================= */
 function init() {
   renderProducts();
@@ -505,6 +618,10 @@ function init() {
   renderCart();
   renderAuthArea();
   renderReservations();
+  buildMarquee();
+  initReveal();
+  initCounters();
+  initHeaderScroll();
 
   el('categoryTabs').addEventListener('click', (e) => {
     const btn = e.target.closest('.tab');
