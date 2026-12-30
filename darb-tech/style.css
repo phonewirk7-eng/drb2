@@ -882,3 +882,6 @@ section[id], footer[id] { scroll-margin-top: 84px; }
   border: 1.5px dashed #6fa8ff; border-radius: 16px; padding: 30px 18px;
   background: rgba(255,255,255,.45);
 }
+
+.nav-links a.active { color: var(--sky); }
+.nav-links a.active::after { width: 100%; }

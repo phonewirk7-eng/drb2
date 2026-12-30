@@ -26,7 +26,7 @@
     <!-- ===== الترويسة ===== -->
     <header class="navbar" id="mainHeader">
         <div class="wrap nav-in">
-            <a class="brand" href="#top">
+            <a class="brand" href="index.html">
                 <span class="brand-logo" aria-hidden="true">
                     <svg viewBox="0 0 275 207" fill="currentColor"><polygon points="2,2 125,2 128,141 68,205 60,64 3,64"/><polygon points="145,2 275,12 146,128"/></svg>
                 </span>
@@ -36,46 +36,46 @@
                 </span>
             </a>
             <nav class="nav-links">
-                <div class="nav-item"><a href="#top"><i>01</i>الرئيسية</a></div>
+                <div class="nav-item"><a class="active" href="index.html"><i>01</i>الرئيسية</a></div>
                 <div class="nav-item has-drop">
-                    <a href="#store"><i>02</i>المتجر<b class="caret">▾</b></a>
+                    <a href="store.html"><i>02</i>المتجر<b class="caret">▾</b></a>
                     <div class="drop">
                         <div class="nav-item has-fly">
-                            <a href="#store" onclick="goStore('device','all','all');return false;">أجهزة<b class="caret">◂</b></a>
+                            <a href="store.html?group=device&cond=all&type=all" onclick="goStore(\'device\',\'all\',\'all\');return false;">أجهزة<b class="caret">◂</b></a>
                             <div class="drop fly">
                                 <div class="nav-item has-fly">
-                                    <a href="#store" onclick="goStore('device','used','all');return false;">مستعمل<b class="caret">◂</b></a>
+                                    <a href="store.html?group=device&cond=used&type=all" onclick="goStore(\'device\',\'used\',\'all\');return false;">مستعمل<b class="caret">◂</b></a>
                                     <div class="drop fly">
-                                        <a href="#store" onclick="goStore('device','used','console');return false;">كونسول</a>
-                                        <a href="#store" onclick="goStore('device','used','ready');return false;">تجميعات جاهزة</a>
-                                        <a href="#store" onclick="goStore('device','used','screen');return false;">شاشات</a>
+                                        <a href="store.html?group=device&cond=used&type=console" onclick="goStore(\'device\',\'used\',\'console\');return false;">كونسول</a>
+                                        <a href="store.html?group=device&cond=used&type=ready" onclick="goStore(\'device\',\'used\',\'ready\');return false;">تجميعات جاهزة</a>
+                                        <a href="store.html?group=device&cond=used&type=screen" onclick="goStore(\'device\',\'used\',\'screen\');return false;">شاشات</a>
                                     </div>
                                 </div>
                                 <div class="nav-item has-fly">
-                                    <a href="#store" onclick="goStore('device','new','all');return false;">جديد<b class="caret">◂</b></a>
+                                    <a href="store.html?group=device&cond=new&type=all" onclick="goStore(\'device\',\'new\',\'all\');return false;">جديد<b class="caret">◂</b></a>
                                     <div class="drop fly">
-                                        <a href="#store" onclick="goStore('device','new','console');return false;">كونسول</a>
-                                        <a href="#store" onclick="goStore('device','new','ready');return false;">تجميعات جاهزة</a>
-                                        <a href="#store" onclick="goStore('device','new','screen');return false;">شاشات</a>
-                                        <a href="#store" onclick="goStore('device','new','laptop');return false;">حواسيب محمولة</a>
+                                        <a href="store.html?group=device&cond=new&type=console" onclick="goStore(\'device\',\'new\',\'console\');return false;">كونسول</a>
+                                        <a href="store.html?group=device&cond=new&type=ready" onclick="goStore(\'device\',\'new\',\'ready\');return false;">تجميعات جاهزة</a>
+                                        <a href="store.html?group=device&cond=new&type=screen" onclick="goStore(\'device\',\'new\',\'screen\');return false;">شاشات</a>
+                                        <a href="store.html?group=device&cond=new&type=laptop" onclick="goStore(\'device\',\'new\',\'laptop\');return false;">حواسيب محمولة</a>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <a href="#store" onclick="goStore('parts','all','all');return false;">قطع التجميعات</a>
-                        <a href="#store" onclick="goStore('security','all','all');return false;">أنظمة الحماية</a>
+                        <a href="store.html?group=parts&cond=all&type=all" onclick="goStore(\'parts\',\'all\',\'all\');return false;">قطع التجميعات</a>
+                        <a href="store.html?group=security&cond=all&type=all" onclick="goStore(\'security\',\'all\',\'all\');return false;">أنظمة الحماية</a>
                     </div>
                 </div>
-                <div class="nav-item"><a href="#offers"><i>03</i>العروض</a></div>
+                <div class="nav-item"><a href="offers.html"><i>03</i>العروض</a></div>
                 <div class="nav-item has-drop">
-                    <a href="#games"><i>04</i>ألعاب وبرامج<b class="caret">▾</b></a>
+                    <a href="games.html"><i>04</i>ألعاب وبرامج<b class="caret">▾</b></a>
                     <div class="drop">
-                        <a href="#games" onclick="goGames('pc');return false;">برامج وألعاب كمبيوتر</a>
-                        <a href="#games" onclick="goGames('console');return false;">برامج وألعاب كونسول</a>
+                        <a href="games.html?platform=pc" onclick="goGames(\'pc\');return false;">برامج وألعاب كمبيوتر</a>
+                        <a href="games.html?platform=console" onclick="goGames(\'console\');return false;">برامج وألعاب كونسول</a>
                     </div>
                 </div>
-                <div class="nav-item"><a href="#builder"><i>05</i>التجميعة</a></div>
-                <div class="nav-item"><a href="#reservations"><i>06</i>حجوزاتي</a></div>
+                <div class="nav-item"><a href="builder.html"><i>05</i>التجميعة</a></div>
+                <div class="nav-item"><a href="reservations.html"><i>06</i>حجوزاتي</a></div>
             </nav>
             <div class="nav-actions">
                 <button class="cart-btn" id="cartBtn" aria-label="سلة التسوق">
@@ -101,10 +101,10 @@
                 <h1 class="rv" style="--d:.08s"><span class="glitch" data-text="تقنيتك على">تقنيتك على</span><br><span class="slash-u glitch" data-text="الدرب الصحيح">الدرب الصحيح</span></h1>
                 <p class="hero-sub rv" style="--d:.16s">جهّز حاسوبك بقطع أصلية وبسعر منافس، واحمِ بيتك ومحلك بكاميرات تُركّب وتشتغل من أول يوم. احجز الآن بعربون <b>20%</b> فقط — والباقي تدفعه عند الاستلام.</p>
                 <div class="hero-actions rv" style="--d:.24s">
-                    <a class="btn btn-ink" href="#store">تصفح المعروض
+                    <a class="btn btn-ink" href="store.html">تصفح المعروض
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4M10 5l-7 7 7 7"/></svg>
                     </a>
-                    <a class="btn btn-line" href="#builder">ابنِ تجميعتك بنفسك</a>
+                    <a class="btn btn-line" href="builder.html">ابنِ تجميعتك بنفسك</a>
                 </div>
                 <div class="hero-stats rv" style="--d:.32s">
                     <div class="hstat">
@@ -183,63 +183,6 @@
         </div>
     </section>
 
-    <!-- ===== المتجر ===== -->
-    <section class="section" id="store">
-        <div class="wrap">
-            <div class="sec-head rv">
-                <span class="sec-num">01</span>
-                <div class="sec-title">
-                    <h2>المعروض عندنا</h2>
-                    <p>حواسب وكاميرات أصلية، بضمان واضح وسعر نهائي — بلا مفاجآت.</p>
-                </div>
-            </div>
-            <div class="store-filters">
-                <div class="tabs" id="groupTabs"></div>
-                <div class="tabs sub-tabs" id="condTabs"></div>
-                <div class="tabs sub-tabs" id="typeTabs"></div>
-            </div>
-            <div class="grid" id="productsGrid"></div>
-        </div>
-    </section>
-
-    <!-- ===== العروض ===== -->
-    <section class="section" id="offers">
-        <div class="wrap">
-            <div class="sec-head rv">
-                <span class="sec-num">02</span>
-                <div class="sec-title">
-                    <h2>التخفيضات</h2>
-                    <p>خصومات حقيقية على منتجات مختارة — الكمية محدودة، اختار تخفيضات الموسم أو المناسبات.</p>
-                </div>
-                <div class="tabs" id="offersTabs">
-                    <button class="tab active" data-cat="all" onclick="setOffersCat('all')">الكل</button>
-                    <button class="tab" data-cat="season" onclick="setOffersCat('season')">تخفيضات الموسم</button>
-                    <button class="tab" data-cat="occasion" onclick="setOffersCat('occasion')">تخفيضات المناسبات</button>
-                </div>
-            </div>
-            <div class="grid" id="offersGrid"></div>
-        </div>
-    </section>
-
-    <!-- ===== ألعاب وبرامج ===== -->
-    <section class="section" id="games">
-        <div class="wrap">
-            <div class="sec-head rv">
-                <span class="sec-num">03</span>
-                <div class="sec-title">
-                    <h2>ألعاب وبرامج</h2>
-                    <p>ألعاب وتراخيص برامج أصلية — استلام فوري من الفرع أو تفعيل عن بُعد.</p>
-                </div>
-                <div class="tabs" id="gamesTabs">
-                    <button class="tab active" data-plat="all" onclick="setGamesPlatform('all')">الكل</button>
-                    <button class="tab" data-plat="pc" onclick="setGamesPlatform('pc')">برامج وألعاب كمبيوتر</button>
-                    <button class="tab" data-plat="console" onclick="setGamesPlatform('console')">برامج وألعاب كونسول</button>
-                </div>
-            </div>
-            <div class="grid" id="gamesGrid"></div>
-        </div>
-    </section>
-
     <!-- ===== خدماتنا / من الورشة ===== -->
     <section class="band" id="services">
         <div class="wrap">
@@ -293,52 +236,6 @@
         </div>
     </section>
 
-    <!-- ===== تجميعة PC ===== -->
-    <section class="builder-sec" id="builder">
-        <div class="wrap">
-            <div class="sec-head light rv">
-                <span class="sec-num ghost">05</span>
-                <div class="sec-title">
-                    <h2>ابنِ جهازك قطعة قطعة</h2>
-                    <p>اختار قطعك وشوف السعر يتحرك قدامك — بلا أسئلة وبلا انتظار.</p>
-                </div>
-            </div>
-            <div class="builder-layout">
-                <div class="builder-parts" id="builderParts"></div>
-                <aside class="build-ticket rv" style="--d:.15s">
-                    <div class="bt-head">
-                        <strong>فاتورة التجميعة</strong>
-                        <small>DERB.WORKSHOP · BP-01</small>
-                    </div>
-                    <ul id="buildSummaryList"></ul>
-                    <div class="bt-total">
-                        <span>الإجمالي</span>
-                        <strong id="buildTotal">0 د.ل</strong>
-                    </div>
-                    <p class="bt-note">العربون 20% فقط عند الحجز، والباقي عند الاستلام.</p>
-                    <button class="btn btn-accent btn-block" id="addBuildBtn">أضف التجميعة إلى السلة
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4M10 5l-7 7 7 7"/></svg>
-                    </button>
-                    <div class="barcode light" aria-hidden="true"></div>
-                </aside>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== حجوزاتي ===== -->
-    <section class="section" id="reservations">
-        <div class="wrap">
-            <div class="sec-head rv">
-                <span class="sec-num">06</span>
-                <div class="sec-title">
-                    <h2>حجوزاتي</h2>
-                    <p>تابع طلبك والعربون متاعك من مكان واحد.</p>
-                </div>
-            </div>
-            <div id="reservationsList"></div>
-        </div>
-    </section>
-
     <!-- ===== التذييل ===== -->
     <footer class="footer">
         <svg class="wave-decor wave-foot" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#2ea8ff" stroke-width="2.4" aria-hidden="true"><path d="M-40 120 C 300 -50, 720 310, 1240 90" stroke-opacity="0.55"/><path d="M-40 172 C 300 2, 720 362, 1240 142" stroke-opacity="0.51"/><path d="M-40 224 C 300 54, 720 414, 1240 194" stroke-opacity="0.46"/><path d="M-40 276 C 300 106, 720 466, 1240 246" stroke-opacity="0.42"/><path d="M-40 328 C 300 158, 720 518, 1240 298" stroke-opacity="0.37"/><path d="M-40 380 C 300 210, 720 570, 1240 350" stroke-opacity="0.33"/><path d="M-40 432 C 300 262, 720 622, 1240 402" stroke-opacity="0.28"/><path d="M-40 484 C 300 314, 720 674, 1240 454" stroke-opacity="0.24"/><path d="M-40 536 C 300 366, 720 726, 1240 506" stroke-opacity="0.19"/><path d="M-40 588 C 300 418, 720 778, 1240 558" stroke-opacity="0.15"/><path d="M-40 640 C 300 470, 720 830, 1240 610" stroke-opacity="0.10"/><path d="M-40 60 C 340 240, 820 -100, 1240 130" stroke-opacity=".10"/><path d="M-40 134 C 340 314, 820 -26, 1240 204" stroke-opacity=".10"/><path d="M-40 208 C 340 388, 820 48, 1240 278" stroke-opacity=".10"/><path d="M-40 282 C 340 462, 820 122, 1240 352" stroke-opacity=".10"/><path d="M-40 356 C 340 536, 820 196, 1240 426" stroke-opacity=".10"/><path d="M-40 430 C 340 610, 820 270, 1240 500" stroke-opacity=".10"/><path d="M-40 504 C 340 684, 820 344, 1240 574" stroke-opacity=".10"/><path d="M-40 578 C 340 758, 820 418, 1240 648" stroke-opacity=".10"/><path d="M-40 652 C 340 832, 820 492, 1240 722" stroke-opacity=".10"/></svg>
@@ -353,12 +250,12 @@
                 </div>
                 <div class="footer-col">
                     <h4>تصفح بسرعة</h4>
-                    <a href="#top">الرئيسية</a>
-                    <a href="#store">المتجر</a>
-                    <a href="#offers">العروض</a>
-                    <a href="#games">ألعاب وبرامج</a>
-                    <a href="#builder">التجميعة</a>
-                    <a href="#reservations">حجوزاتي</a>
+                    <a href="index.html">الرئيسية</a>
+                    <a href="store.html">المتجر</a>
+                    <a href="offers.html">العروض</a>
+                    <a href="games.html">ألعاب وبرامج</a>
+                    <a href="builder.html">التجميعة</a>
+                    <a href="reservations.html">حجوزاتي</a>
                 </div>
                 <div class="footer-col">
                     <h4>تواصل معنا</h4>

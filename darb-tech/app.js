@@ -267,18 +267,23 @@ function setStoreCond(c) { storeCond = c; renderProducts(); }
 function setStoreType(t) { storeType = t; renderProducts(); }
 
 function goStore(group, cond, type) {
-  storeGroup = group || 'device';
-  storeCond = cond || 'all';
-  storeType = type || 'all';
-  renderProducts();
-  const sec = el('store');
-  if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth' });
+  const g = group || 'device';
+  const c = cond || 'all';
+  const t = type || 'all';
+  if (el('store')) {
+    storeGroup = g; storeCond = c; storeType = t;
+    renderProducts();
+    const sec = el('store');
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth' });
+  } else {
+    window.location.href = 'store.html?group=' + encodeURIComponent(g) + '&cond=' + encodeURIComponent(c) + '&type=' + encodeURIComponent(t);
+  }
 }
 
 function renderProducts() {
-  renderStoreTabs();
   const grid = el('productsGrid');
   if (!grid) return;
+  renderStoreTabs();
   let html = '';
   if (storeGroup === 'parts') {
     let i = 0;
@@ -369,9 +374,13 @@ function setGamesPlatform(p) {
 }
 
 function goGames(p) {
-  setGamesPlatform(p);
-  const sec = el('games');
-  if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth' });
+  if (el('games')) {
+    setGamesPlatform(p);
+    const sec = el('games');
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth' });
+  } else {
+    window.location.href = 'games.html?platform=' + encodeURIComponent(p || 'all');
+  }
 }
 
 function renderGames() {
@@ -432,6 +441,7 @@ function renderLatest() {
 /* ================= تجميعة PC ================= */
 function renderBuilder() {
   const wrap = el('builderParts');
+  if (!wrap) return;
   wrap.innerHTML = PART_CATEGORIES.map((cat, idx) => `
     <div class="part-row" style="--d:${idx * 0.05}s">
       <div class="part-top">
@@ -625,6 +635,7 @@ function logout() {
 /* ================= الحجوزات ================= */
 function renderReservations() {
   const box = el('reservationsList');
+  if (!box) return;
   if (!currentUser) {
     box.innerHTML = `
       <div class="empty-box">
@@ -864,9 +875,16 @@ function initHeaderScroll() {
 
 /* ================= التهيئة ================= */
 function init() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('group')) {
+    storeGroup = params.get('group');
+    storeCond = params.get('cond') || 'all';
+    storeType = params.get('type') || 'all';
+  }
+  if (params.get('platform')) gamesPlatform = params.get('platform');
   renderProducts();
   renderOffers();
-  renderGames();
+  setGamesPlatform(gamesPlatform);
   renderLatest();
   renderBuilder();
   renderCart();
@@ -881,13 +899,15 @@ function init() {
   el('closeCartBtn').addEventListener('click', closeCart);
   el('overlay').addEventListener('click', closeCart);
   el('checkoutBtn').addEventListener('click', openCheckout);
-  el('addBuildBtn').addEventListener('click', addBuildToCart);
+  const addBuildBtn = el('addBuildBtn');
+  if (addBuildBtn) addBuildBtn.addEventListener('click', addBuildToCart);
   el('checkoutForm').addEventListener('submit', submitReservation);
   el('receiptInput').addEventListener('change', (e) => handleReceiptFile(e.target.files[0]));
   document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => closeModal(b.dataset.close)));
 
   if (DEMO) {
-    el('demoNote').textContent = 'وضع تجريبي: البيانات تُحفظ محلياً في المتصفح — لتفعيل Supabase املأ config.js';
+    const demoNote = el('demoNote');
+    if (demoNote) demoNote.textContent = 'وضع تجريبي: البيانات تُحفظ محلياً في المتصفح — لتفعيل Supabase املأ config.js';
   } else if (supabaseClient) {
     supabaseClient.auth.getSession().then(({ data }) => { if (data.session) syncSupabaseUser(data.session.user); });
     supabaseClient.auth.onAuthStateChange((_event, session) => {
