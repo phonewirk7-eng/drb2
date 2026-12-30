@@ -1,5 +1,5 @@
 /* ============================================================
-   متجر درب التقنيات — منطق التطبيق
+   متجر درب تقنية — منطق التطبيق
    ------------------------------------------------------------
    وضعان للعمل:
    1) الوضع التجريبي (Demo): بدون Supabase — البيانات محلية
@@ -270,7 +270,7 @@ function openAuth() {
   const body = el('authModalBody');
   if (DEMO) {
     body.innerHTML = `
-      <p class="auth-note">اختر حساب Google للمتابعة إلى درب التقنيات <span class="demo-tag">وضع تجريبي</span></p>
+      <p class="auth-note">اختر حساب Google للمتابعة إلى درب تقنية <span class="demo-tag">وضع تجريبي</span></p>
       <div class="google-accounts">
         ${DEMO_ACCOUNTS.map((a) => `
           <button class="google-account" onclick="demoGoogleLogin('${a.email}')">
