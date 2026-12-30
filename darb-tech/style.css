@@ -840,3 +840,45 @@ section[id], footer[id] { scroll-margin-top: 84px; }
 
 /* ===== العروض ===== */
 .old-price { text-decoration: line-through; color: var(--mut); font-size: 14px; font-weight: 700; margin-inline-end: 8px; }
+
+/* ===== قوائم التنقل المنسدلة ===== */
+.nav-item { position: relative; display: flex; align-items: center; }
+.nav-item .caret { font-size: 10px; color: var(--wave); }
+.drop {
+  position: absolute; top: 100%; inset-inline-start: 50%; z-index: 70;
+  transform: translate(50%, 12px); min-width: 244px;
+  background: #fff; border: 1px solid #bcd8ff; border-radius: 16px;
+  box-shadow: 0 22px 48px rgba(0,8,50,.5); padding: 8px;
+  opacity: 0; visibility: hidden; transition: .22s ease;
+}
+.drop::before { content: ''; position: absolute; inset-inline: 0; top: -16px; height: 16px; }
+.has-drop:hover > .drop, .has-fly:hover > .drop { opacity: 1; visibility: visible; }
+.has-drop:hover > .drop:not(.fly) { transform: translate(50%, 0); }
+.drop .nav-item { display: block; }
+.nav-links .drop a {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 12px; border-radius: 10px; color: #06267d; font-size: 15px; font-weight: 700;
+}
+.nav-links .drop a::after { display: none; }
+.nav-links .drop a:hover { background: #e6f0ff; color: #0030c9; }
+.drop.fly {
+  inset-inline-start: auto; inset-inline-end: calc(100% + 10px); top: -8px;
+  min-width: 212px; transform: translate(10px, 0);
+}
+.drop.fly::before { inset-inline: auto; inset-inline-end: -12px; top: 0; height: 100%; width: 12px; }
+.has-fly:hover > .drop.fly { transform: translate(0, 0); }
+
+/* ===== فلاتر المتجر الهرمية ===== */
+.store-filters { display: flex; flex-direction: column; gap: 10px; margin-bottom: 34px; }
+.store-filters .tabs { margin-inline-start: 0; align-self: flex-start; }
+.sub-tabs .tab { padding: 7px 16px; font-size: 13.5px; }
+.pc-tag {
+  position: absolute; bottom: 12px; inset-inline-start: 14px; z-index: 2;
+  background: rgba(0,32,120,.88); color: #8fd4ff; font-size: 11px; font-weight: 800;
+  padding: 4px 11px; border-radius: 20px; border: 1px solid rgba(143,212,255,.55);
+}
+.empty-note {
+  grid-column: 1 / -1; text-align: center; color: var(--mut); font-weight: 700;
+  border: 1.5px dashed #6fa8ff; border-radius: 16px; padding: 30px 18px;
+  background: rgba(255,255,255,.45);
+}

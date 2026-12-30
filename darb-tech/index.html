@@ -36,12 +36,46 @@
                 </span>
             </a>
             <nav class="nav-links">
-                <a href="#top"><i>01</i>الرئيسية</a>
-                <a href="#store"><i>02</i>المتجر</a>
-                <a href="#offers"><i>03</i>العروض</a>
-                <a href="#games"><i>04</i>ألعاب وبرامج</a>
-                <a href="#builder"><i>05</i>التجميعة</a>
-                <a href="#reservations"><i>06</i>حجوزاتي</a>
+                <div class="nav-item"><a href="#top"><i>01</i>الرئيسية</a></div>
+                <div class="nav-item has-drop">
+                    <a href="#store"><i>02</i>المتجر<b class="caret">▾</b></a>
+                    <div class="drop">
+                        <div class="nav-item has-fly">
+                            <a href="#store" onclick="goStore('device','all','all');return false;">أجهزة<b class="caret">◂</b></a>
+                            <div class="drop fly">
+                                <div class="nav-item has-fly">
+                                    <a href="#store" onclick="goStore('device','used','all');return false;">مستعمل<b class="caret">◂</b></a>
+                                    <div class="drop fly">
+                                        <a href="#store" onclick="goStore('device','used','console');return false;">كونسول</a>
+                                        <a href="#store" onclick="goStore('device','used','ready');return false;">تجميعات جاهزة</a>
+                                        <a href="#store" onclick="goStore('device','used','screen');return false;">شاشات</a>
+                                    </div>
+                                </div>
+                                <div class="nav-item has-fly">
+                                    <a href="#store" onclick="goStore('device','new','all');return false;">جديد<b class="caret">◂</b></a>
+                                    <div class="drop fly">
+                                        <a href="#store" onclick="goStore('device','new','console');return false;">كونسول</a>
+                                        <a href="#store" onclick="goStore('device','new','ready');return false;">تجميعات جاهزة</a>
+                                        <a href="#store" onclick="goStore('device','new','screen');return false;">شاشات</a>
+                                        <a href="#store" onclick="goStore('device','new','laptop');return false;">حواسيب محمولة</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#store" onclick="goStore('parts','all','all');return false;">قطع التجميعات</a>
+                        <a href="#store" onclick="goStore('security','all','all');return false;">أنظمة الحماية</a>
+                    </div>
+                </div>
+                <div class="nav-item"><a href="#offers"><i>03</i>العروض</a></div>
+                <div class="nav-item has-drop">
+                    <a href="#games"><i>04</i>ألعاب وبرامج<b class="caret">▾</b></a>
+                    <div class="drop">
+                        <a href="#games" onclick="goGames('pc');return false;">برامج وألعاب كمبيوتر</a>
+                        <a href="#games" onclick="goGames('console');return false;">برامج وألعاب كونسول</a>
+                    </div>
+                </div>
+                <div class="nav-item"><a href="#builder"><i>05</i>التجميعة</a></div>
+                <div class="nav-item"><a href="#reservations"><i>06</i>حجوزاتي</a></div>
             </nav>
             <div class="nav-actions">
                 <button class="cart-btn" id="cartBtn" aria-label="سلة التسوق">
@@ -136,6 +170,19 @@
         <div class="marquee-track" id="marqueeTrack"></div>
     </div>
 
+    <!-- ===== أحدث المنشورات ===== -->
+    <section class="section" id="latest">
+        <div class="wrap">
+            <div class="sec-head rv">
+                <div class="sec-title">
+                    <h2>أحدث المنشورات</h2>
+                    <p>آخر ما نزل من العروض والمتجر وألعاب وبرامج — كلها في مكان واحد.</p>
+                </div>
+            </div>
+            <div class="grid" id="latestGrid"></div>
+        </div>
+    </section>
+
     <!-- ===== المتجر ===== -->
     <section class="section" id="store">
         <div class="wrap">
@@ -145,11 +192,11 @@
                     <h2>المعروض عندنا</h2>
                     <p>حواسب وكاميرات أصلية، بضمان واضح وسعر نهائي — بلا مفاجآت.</p>
                 </div>
-                <div class="tabs" id="categoryTabs">
-                    <button class="tab active" data-filter="all">الكل</button>
-                    <button class="tab" data-filter="computers">حواسب</button>
-                    <button class="tab" data-filter="cameras">كاميرات مراقبة</button>
-                </div>
+            </div>
+            <div class="store-filters">
+                <div class="tabs" id="groupTabs"></div>
+                <div class="tabs sub-tabs" id="condTabs"></div>
+                <div class="tabs sub-tabs" id="typeTabs"></div>
             </div>
             <div class="grid" id="productsGrid"></div>
         </div>
@@ -161,8 +208,13 @@
             <div class="sec-head rv">
                 <span class="sec-num">02</span>
                 <div class="sec-title">
-                    <h2>عروض الأسبوع</h2>
-                    <p>خصومات حقيقية على منتجات مختارة — الكمية محدودة.</p>
+                    <h2>التخفيضات</h2>
+                    <p>خصومات حقيقية على منتجات مختارة — الكمية محدودة، اختار تخفيضات الموسم أو المناسبات.</p>
+                </div>
+                <div class="tabs" id="offersTabs">
+                    <button class="tab active" data-cat="all" onclick="setOffersCat('all')">الكل</button>
+                    <button class="tab" data-cat="season" onclick="setOffersCat('season')">تخفيضات الموسم</button>
+                    <button class="tab" data-cat="occasion" onclick="setOffersCat('occasion')">تخفيضات المناسبات</button>
                 </div>
             </div>
             <div class="grid" id="offersGrid"></div>
@@ -177,6 +229,11 @@
                 <div class="sec-title">
                     <h2>ألعاب وبرامج</h2>
                     <p>ألعاب وتراخيص برامج أصلية — استلام فوري من الفرع أو تفعيل عن بُعد.</p>
+                </div>
+                <div class="tabs" id="gamesTabs">
+                    <button class="tab active" data-plat="all" onclick="setGamesPlatform('all')">الكل</button>
+                    <button class="tab" data-plat="pc" onclick="setGamesPlatform('pc')">برامج وألعاب كمبيوتر</button>
+                    <button class="tab" data-plat="console" onclick="setGamesPlatform('console')">برامج وألعاب كونسول</button>
                 </div>
             </div>
             <div class="grid" id="gamesGrid"></div>

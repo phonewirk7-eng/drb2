@@ -29,6 +29,7 @@ const ART_PATHS = {
   ptz: '<path d="M16 18h36"/><path d="M52 18v12"/><circle cx="56" cy="48" r="19"/><circle cx="56" cy="48" r="7.5"/><rect x="40" y="65" width="32" height="8" rx="2"/><path d="M86 34a15 15 0 0 1 0 28M95 28a23 23 0 0 1 0 40"/>',
   recorder: '<rect x="15" y="27" width="90" height="42" rx="4"/><circle cx="29" cy="48" r="5.5"/><path d="M45 39h48M45 49h30M45 59h40"/><path d="M25 69v7M95 69v7"/>',
   kit: '<rect x="14" y="15" width="32" height="17" rx="6"/><circle cx="48" cy="23.5" r="6.5"/><rect x="74" y="15" width="32" height="17" rx="6"/><circle cx="72" cy="23.5" r="6.5"/><rect x="22" y="50" width="76" height="28" rx="3"/><path d="M32 60h40M32 69h26"/><circle cx="90" cy="64" r="3"/>',
+  screen: '<rect x="10" y="16" width="100" height="58" rx="4"/><path d="M24 62l18-18 12 12 16-20 26 26" opacity=".6"/><path d="M48 74v8M32 84h56"/>',
   gamepad: '<rect x="14" y="30" width="92" height="42" rx="21"/><path d="M34 44v14M27 51h14"/><circle cx="84" cy="46" r="3.4"/><circle cx="93" cy="56" r="3.4"/>',
   disc: '<circle cx="60" cy="45" r="30"/><circle cx="60" cy="45" r="9"/><path d="M40 26a30 30 0 0 1 16-9"/>',
   apps: '<rect x="24" y="14" width="28" height="28" rx="6"/><rect x="64" y="14" width="28" height="28" rx="6"/><rect x="24" y="52" width="28" height="28" rx="6"/><rect x="64" y="52" width="28" height="28" rx="6"/>',
@@ -62,31 +63,43 @@ function svgIcon(key) {
 
 /* ================= البيانات ================= */
 const PRODUCTS = [
-  { id: 'p1', name: 'حاسوب محمول HP Pavilion 15', category: 'computers', price: 2850, art: 'laptop', badge: 'الأكثر مبيعاً', desc: 'Intel Core i5 · رام 16GB · SSD 512GB · شاشة 15.6 بوصة FHD' },
-  { id: 'p2', name: 'حاسوب محمول Lenovo IdeaPad Slim 3', category: 'computers', price: 2200, art: 'laptop', desc: 'AMD Ryzen 5 · رام 8GB · SSD 512GB · شاشة 15.6 بوصة FHD' },
-  { id: 'p3', name: 'حاسوب مكتبي Dell OptiPlex 7010', category: 'computers', price: 3100, art: 'desktop', badge: 'للأعمال', desc: 'Intel Core i5-12400 · رام 16GB · SSD 1TB' },
-  { id: 'p4', name: 'حاسوب مكتبي HP ProDesk 400 G7', category: 'computers', price: 1650, art: 'desktop', desc: 'Intel Core i3 · رام 8GB · SSD 256GB' },
-  { id: 'p5', name: 'كاميرا IP خارجية 4K', category: 'cameras', price: 420, art: 'bullet', badge: 'جديد', desc: 'دقة 4K · رؤية ليلية بالألوان · مقاومة للماء IP67' },
-  { id: 'p6', name: 'كاميرا لاسلكية WiFi داخلية', category: 'cameras', price: 260, art: 'dome', desc: 'اتصال WiFi · تطبيق جوال · كشف حركة وتنبيه فوري' },
-  { id: 'p7', name: 'نظام مراقبة 4 كاميرات + جهاز DVR', category: 'cameras', price: 1850, art: 'kit', badge: 'عرض خاص', desc: '4 كاميرات 1080p · جهاز تسجيل 4 قنوات · هارد 1TB' },
-  { id: 'p8', name: 'كاميرا PTZ متحركة 360°', category: 'cameras', price: 680, art: 'ptz', desc: 'دوران 360° · تقريب بصري · تتبع تلقائي للحركة' },
-  { id: 'p9', name: 'جهاز تسجيل NVR — 8 قنوات', category: 'cameras', price: 1150, art: 'recorder', desc: 'تسجيل 8 قنوات IP · دعم حتى 4K · منفذ HDMI' },
+  { id: 'p1', name: 'حاسوب محمول HP Pavilion 15', group: 'device', cond: 'new', type: 'laptop', price: 2850, art: 'laptop', badge: 'الأكثر مبيعاً', desc: 'Intel Core i5 · رام 16GB · SSD 512GB · شاشة 15.6 بوصة FHD' },
+  { id: 'p2', name: 'حاسوب محمول Lenovo IdeaPad Slim 3', group: 'device', cond: 'new', type: 'laptop', price: 2200, art: 'laptop', desc: 'AMD Ryzen 5 · رام 8GB · SSD 512GB · شاشة 15.6 بوصة FHD' },
+  { id: 'p3', name: 'حاسوب مكتبي Dell OptiPlex 7010', group: 'device', cond: 'new', type: 'ready', price: 3100, art: 'desktop', badge: 'للأعمال', desc: 'Intel Core i5-12400 · رام 16GB · SSD 1TB — جاهز للشغل' },
+  { id: 'p4', name: 'حاسوب مكتبي HP ProDesk 400 G7', group: 'device', cond: 'new', type: 'ready', price: 1650, art: 'desktop', desc: 'Intel Core i3 · رام 8GB · SSD 256GB — اختيار اقتصادي ذكي' },
+  { id: 'p5', name: 'كاميرا IP خارجية 4K', group: 'security', cond: 'new', type: 'cam', price: 420, art: 'bullet', badge: 'جديد', desc: 'دقة 4K · رؤية ليلية بالألوان · مقاومة للماء IP67' },
+  { id: 'p6', name: 'كاميرا لاسلكية WiFi داخلية', group: 'security', cond: 'new', type: 'cam', price: 260, art: 'dome', desc: 'اتصال WiFi · تطبيق جوال · كشف حركة وتنبيه فوري' },
+  { id: 'p7', name: 'نظام مراقبة 4 كاميرات + جهاز DVR', group: 'security', cond: 'new', type: 'kit', price: 1850, art: 'kit', badge: 'عرض خاص', desc: '4 كاميرات 1080p · جهاز تسجيل 4 قنوات · هارد 1TB' },
+  { id: 'p8', name: 'كاميرا PTZ متحركة 360°', group: 'security', cond: 'new', type: 'cam', price: 680, art: 'ptz', desc: 'دوران 360° · تقريب بصري · تتبع تلقائي للحركة' },
+  { id: 'p9', name: 'جهاز تسجيل NVR — 8 قنوات', group: 'security', cond: 'new', type: 'rec', price: 1150, art: 'recorder', desc: 'تسجيل 8 قنوات IP · دعم حتى 4K · منفذ HDMI' },
+  { id: 'p10', name: 'بلايستيشن 5 سليم — جديدة', group: 'device', cond: 'new', type: 'console', price: 2850, art: 'gamepad', badge: 'الأحدث', desc: 'ذاكرة 1TB · قارئ أقراص · يد تحكم لاسلكية · ضمان سنة' },
+  { id: 'p11', name: 'إكس بوكس سيريس إكس — جديدة', group: 'device', cond: 'new', type: 'console', price: 2650, art: 'gamepad', desc: 'ذاكرة 1TB · أداء 4K حقيقي · يد تحكم لاسلكية' },
+  { id: 'p12', name: 'بلايستيشن 4 برو — مستعملة', group: 'device', cond: 'used', type: 'console', price: 1150, art: 'gamepad', desc: 'حالة ممتازة · يد تحكم + لعبتين · مفحوصة بالكامل' },
+  { id: 'p13', name: 'بلايستيشن 5 — مستعملة', group: 'device', cond: 'used', type: 'console', price: 2100, art: 'gamepad', desc: 'نسخة أقراص · حالة ممتازة · يد تحكم أصلية · ضمان فحص' },
+  { id: 'p14', name: 'شاشة منحنية 27 بوصة — 165Hz', group: 'device', cond: 'new', type: 'screen', price: 950, art: 'screen', badge: '165Hz', desc: '27 بوصة QHD · معدل تحديث 165Hz · انحناء 1500R' },
+  { id: 'p15', name: 'شاشة 24 بوصة FHD', group: 'device', cond: 'new', type: 'screen', price: 520, art: 'screen', desc: '24 بوصة · لوحة IPS · منفذ HDMI وDisplayPort' },
+  { id: 'p16', name: 'شاشة 24 بوصة — مستعملة', group: 'device', cond: 'used', type: 'screen', price: 280, art: 'screen', desc: 'مستعملة بحالة جيدة جداً · ضمان تشغيل شهر' },
+  { id: 'p17', name: 'تجميعة ألعاب جاهزة RTX 4060', group: 'device', cond: 'new', type: 'ready', price: 4200, art: 'desktop', badge: 'جاهزة للتشغيل', desc: 'Ryzen 5 · كرت RTX 4060 · رام 16GB · SSD 1TB' },
+  { id: 'p18', name: 'تجميعة مستعملة للطلاب', group: 'device', cond: 'used', type: 'ready', price: 1450, art: 'desktop', desc: 'Core i5 · رام 8GB · SSD 256GB · للدراسة والألعاب الخفيفة' },
 ];
 
 const OFFERS = [
-  { id: 'p1', pct: 20 },
-  { id: 'p5', pct: 25 },
-  { id: 'p7', pct: 15 },
-  { id: 'p8', pct: 20 },
+  { id: 'p10', pct: 20, cat: 'season' },
+  { id: 'p14', pct: 15, cat: 'season' },
+  { id: 'p5', pct: 20, cat: 'season' },
+  { id: 'p17', pct: 10, cat: 'occasion' },
+  { id: 'p7', pct: 25, cat: 'occasion' },
 ];
 
 const GAMES_APPS = [
-  { id: 'g1', name: 'لعبة FC 26 — بلايستيشن 5', price: 290, art: 'gamepad', badge: 'الأكثر طلباً', desc: 'الإصدار الكامل على قرص · تعليق عربي' },
-  { id: 'g2', name: 'لعبة GTA VI — طلب مسبق', price: 350, art: 'disc', badge: 'طلب مسبق', desc: 'يوصلك عند الإصدار · نسخة قرص كاملة' },
-  { id: 'g3', name: 'اشتراك PlayStation Plus — 12 شهر', price: 180, art: 'sub', desc: 'حساب رسمي · تفعيل فوري على حسابك' },
-  { id: 'g4', name: 'مايكروسوفت أوفيس 2024', price: 420, art: 'apps', badge: 'ترخيص دائم', desc: 'Word وExcel وPowerPoint · تثبيت عن بُعد' },
-  { id: 'g5', name: 'ويندوز 11 برو — ترخيص أصلي', price: 480, art: 'code', desc: 'مفتاح رسمي · تفعيل مدى الحياة' },
-  { id: 'g6', name: 'مضاد فيروسات Kaspersky — سنة', price: 140, art: 'shield', desc: 'جهاز واحد · حماية كاملة وتحديثات' },
+  { id: 'g1', name: 'لعبة FC 26 — بلايستيشن 5', platform: 'console', price: 290, art: 'gamepad', badge: 'الأكثر طلباً', desc: 'الإصدار الكامل على قرص · تعليق عربي' },
+  { id: 'g2', name: 'لعبة GTA VI — طلب مسبق', platform: 'console', price: 350, art: 'disc', badge: 'طلب مسبق', desc: 'يوصلك عند الإصدار · نسخة قرص كاملة' },
+  { id: 'g3', name: 'اشتراك PlayStation Plus — 12 شهر', platform: 'console', price: 180, art: 'sub', desc: 'حساب رسمي · تفعيل فوري على حسابك' },
+  { id: 'g7', name: 'اشتراك Game Pass Ultimate — 3 شهور', platform: 'console', price: 120, art: 'apps', desc: 'مكتبة ألعاب كاملة · تفعيل فوري على حسابك' },
+  { id: 'g4', name: 'مايكروسوفت أوفيس 2024', platform: 'pc', price: 420, art: 'apps', badge: 'ترخيص دائم', desc: 'Word وExcel وPowerPoint · تثبيت عن بُعد' },
+  { id: 'g5', name: 'ويندوز 11 برو — ترخيص أصلي', platform: 'pc', price: 480, art: 'code', desc: 'مفتاح رسمي · تفعيل مدى الحياة' },
+  { id: 'g6', name: 'مضاد فيروسات Kaspersky — سنة', platform: 'pc', price: 140, art: 'shield', desc: 'جهاز واحد · حماية كاملة وتحديثات' },
+  { id: 'g8', name: 'لعبة Elden Ring — PC', platform: 'pc', price: 230, art: 'disc', badge: 'جديد', desc: 'نسخة رقمية أصلية للكمبيوتر · مفتاح تفعيل فوري' },
 ];
 
 const PART_CATEGORIES = [
@@ -157,7 +170,6 @@ let cart = store.get('darb_cart', []);
 let currentUser = DEMO ? store.get('darb_user', null) : null;
 let myReservations = DEMO ? store.get('darb_reservations', []) : [];
 let receiptDataUrl = null;
-let activeFilter = 'all';
 
 /* ================= أدوات مساعدة ================= */
 const el = (id) => document.getElementById(id);
@@ -176,28 +188,133 @@ function toast(msg) {
 }
 
 /* ================= المتجر ================= */
-function renderProducts() {
-  const grid = el('productsGrid');
-  const list = PRODUCTS.filter((p) => activeFilter === 'all' || p.category === activeFilter);
-  grid.innerHTML = list.map((p, i) => {
-    const sku = 'DT-' + (101 + PRODUCTS.findIndex((x) => x.id === p.id));
-    return `
-    <article class="product-card" style="--d:${(i % 4) * 0.07}s">
+const STORE_GROUPS = [
+  { key: 'device', label: 'أجهزة' },
+  { key: 'parts', label: 'قطع التجميعات' },
+  { key: 'security', label: 'أنظمة الحماية' },
+];
+const DEVICE_CONDS = [
+  { key: 'all', label: 'الكل' },
+  { key: 'new', label: 'جديد' },
+  { key: 'used', label: 'مستعمل' },
+];
+const DEVICE_TYPES = [
+  { key: 'all', label: 'الكل' },
+  { key: 'console', label: 'كونسول' },
+  { key: 'ready', label: 'تجميعات جاهزة' },
+  { key: 'screen', label: 'شاشات' },
+  { key: 'laptop', label: 'حواسيب محمولة' },
+];
+const SECURITY_TYPES = [
+  { key: 'all', label: 'الكل' },
+  { key: 'cam', label: 'كاميرات مراقبة' },
+  { key: 'rec', label: 'أجهزة تسجيل' },
+  { key: 'kit', label: 'أطقم كاملة' },
+];
+
+let storeGroup = 'device';
+let storeCond = 'all';
+let storeType = 'all';
+let offersCat = 'all';
+let gamesPlatform = 'all';
+
+function cardHtml(o) {
+  return `
+    <article class="product-card" style="--d:${o.delay || 0}s">
       <div class="pc-art">
-        ${artSvg(p.art)}
-        ${p.badge ? `<span class="pc-badge">${p.badge}</span>` : ''}
-        <span class="pc-sku">${sku}</span>
+        ${o.art}
+        ${o.badge ? `<span class="pc-badge">${esc(o.badge)}</span>` : ''}
+        ${o.tag ? `<span class="pc-tag">${esc(o.tag)}</span>` : ''}
+        <span class="pc-sku">${esc(o.sku)}</span>
       </div>
       <div class="pc-body">
-        <h3>${esc(p.name)}</h3>
-        <p class="pc-desc">${esc(p.desc)}</p>
+        <h3>${esc(o.name)}</h3>
+        <p class="pc-desc">${esc(o.desc)}</p>
         <div class="pc-foot">
-          <strong class="price">${fmt(p.price)}</strong>
-          <button class="add-btn btn-primary" onclick="addToCart('${p.id}')">${PLUS_SVG} أضف للسلة</button>
+          <strong class="price">${o.priceHtml}</strong>
+          <button class="add-btn btn-primary" onclick="${o.action}">${PLUS_SVG} أضف للسلة</button>
         </div>
       </div>
     </article>`;
-  }).join('');
+}
+
+function tabsHtml(items, current, dataAttr, fn) {
+  return items.map((it) => `<button class="tab${it.key === current ? ' active' : ''}" data-${dataAttr}="${it.key}" onclick="${fn}('${it.key}')">${it.label}</button>`).join('');
+}
+
+function renderStoreTabs() {
+  el('groupTabs').innerHTML = tabsHtml(STORE_GROUPS, storeGroup, 'group', 'setStoreGroup');
+  const condBox = el('condTabs');
+  const typeBox = el('typeTabs');
+  if (storeGroup === 'device') {
+    condBox.style.display = '';
+    condBox.innerHTML = tabsHtml(DEVICE_CONDS, storeCond, 'cond', 'setStoreCond');
+    typeBox.innerHTML = tabsHtml(DEVICE_TYPES, storeType, 'type', 'setStoreType');
+  } else if (storeGroup === 'security') {
+    condBox.style.display = 'none';
+    condBox.innerHTML = '';
+    typeBox.innerHTML = tabsHtml(SECURITY_TYPES, storeType, 'type', 'setStoreType');
+  } else {
+    condBox.style.display = 'none';
+    condBox.innerHTML = '';
+    const cats = [{ key: 'all', label: 'الكل' }].concat(PART_CATEGORIES.map((c) => ({ key: c.key, label: c.label })));
+    typeBox.innerHTML = tabsHtml(cats, storeType, 'type', 'setStoreType');
+  }
+}
+
+function setStoreGroup(g) { storeGroup = g; storeCond = 'all'; storeType = 'all'; renderProducts(); }
+function setStoreCond(c) { storeCond = c; renderProducts(); }
+function setStoreType(t) { storeType = t; renderProducts(); }
+
+function goStore(group, cond, type) {
+  storeGroup = group || 'device';
+  storeCond = cond || 'all';
+  storeType = type || 'all';
+  renderProducts();
+  const sec = el('store');
+  if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth' });
+}
+
+function renderProducts() {
+  renderStoreTabs();
+  const grid = el('productsGrid');
+  if (!grid) return;
+  let html = '';
+  if (storeGroup === 'parts') {
+    let i = 0;
+    PART_CATEGORIES.forEach((cat) => {
+      if (storeType !== 'all' && cat.key !== storeType) return;
+      cat.options.forEach((o) => {
+        html += cardHtml({
+          art: partSvg(cat.icon), badge: cat.label, sku: o.id.toUpperCase(),
+          name: o.name, desc: cat.label + ' أصلية · بضمان الفرع',
+          priceHtml: fmt(o.price), delay: (i++ % 4) * 0.07,
+          action: `addPartToCart('${cat.key}','${o.id}')`,
+        });
+      });
+    });
+  } else {
+    const list = PRODUCTS.filter((p) =>
+      p.group === storeGroup &&
+      (storeGroup !== 'device' || storeCond === 'all' || p.cond === storeCond) &&
+      (storeType === 'all' || p.type === storeType));
+    html = list.map((p, i) => cardHtml({
+      art: artSvg(p.art),
+      badge: p.cond === 'used' ? 'مستعمل' : p.badge,
+      sku: 'DT-' + (101 + PRODUCTS.findIndex((x) => x.id === p.id)),
+      name: p.name, desc: p.desc, priceHtml: fmt(p.price), delay: (i % 4) * 0.07,
+      action: `addToCart('${p.id}')`,
+    })).join('');
+    if (!list.length) html = '<p class="empty-note">لا توجد منتجات مصنفة هنا حالياً — كلمنا ونجيبوهالك من الفرع.</p>';
+  }
+  grid.innerHTML = html;
+}
+
+function addPartToCart(catKey, optId) {
+  const cat = PART_CATEGORIES.find((c) => c.key === catKey);
+  const o = cat && cat.options.find((x) => x.id === optId);
+  if (!o) return;
+  addCartItem('part-' + o.id, o.name, o.price, cat.icon, [cat.label + ' أصلية · بضمان الفرع']);
 }
 
 /* ================= العروض وألعاب وبرامج ================= */
@@ -215,7 +332,7 @@ function addOfferToCart(id) {
   const o = OFFERS.find((x) => x.id === id);
   const p = PRODUCTS.find((x) => x.id === id);
   if (!o || !p) return;
-  addCartItem(id + '-offer', p.name, offerPrice(p, o.pct), p.art, [p.desc, 'سعر عرض الأسبوع — خصم ' + o.pct + '%']);
+  addCartItem(id + '-offer', p.name, offerPrice(p, o.pct), p.art, [p.desc, 'سعر التخفيض — خصم ' + o.pct + '%']);
 }
 
 function addGameToCart(id) {
@@ -224,50 +341,92 @@ function addGameToCart(id) {
   addCartItem(g.id, g.name, g.price, g.art, [g.desc]);
 }
 
+function setOffersCat(c) {
+  offersCat = c;
+  document.querySelectorAll('#offersTabs .tab').forEach((t) => t.classList.toggle('active', t.dataset.cat === c));
+  renderOffers();
+}
+
 function renderOffers() {
   const grid = el('offersGrid');
   if (!grid) return;
-  grid.innerHTML = OFFERS.map((o, i) => {
+  const list = OFFERS.filter((o) => offersCat === 'all' || o.cat === offersCat);
+  grid.innerHTML = list.map((o, i) => {
     const p = PRODUCTS.find((x) => x.id === o.id);
-    const op = offerPrice(p, o.pct);
-    return `
-    <article class="product-card" style="--d:${i * 0.07}s">
-      <div class="pc-art">
-        ${artSvg(p.art)}
-        <span class="pc-badge">خصم ${o.pct}%</span>
-        <span class="pc-sku">OFFER-${o.id.toUpperCase()}</span>
-      </div>
-      <div class="pc-body">
-        <h3>${esc(p.name)}</h3>
-        <p class="pc-desc">${esc(p.desc)}</p>
-        <div class="pc-foot">
-          <strong class="price"><span class="old-price">${fmt(p.price)}</span>${fmt(op)}</strong>
-          <button class="add-btn btn-primary" onclick="addOfferToCart('${p.id}')">${PLUS_SVG} أضف للسلة</button>
-        </div>
-      </div>
-    </article>`;
-  }).join('');
+    return cardHtml({
+      art: artSvg(p.art), badge: 'خصم ' + o.pct + '%', sku: 'OFFER-' + o.id.toUpperCase(),
+      name: p.name, desc: p.desc,
+      priceHtml: `<span class="old-price">${fmt(p.price)}</span>${fmt(offerPrice(p, o.pct))}`,
+      delay: (i % 4) * 0.07, action: `addOfferToCart('${p.id}')`,
+    });
+  }).join('') || '<p class="empty-note">لا توجد تخفيضات في هذا التصنيف حالياً.</p>';
+}
+
+function setGamesPlatform(p) {
+  gamesPlatform = p;
+  document.querySelectorAll('#gamesTabs .tab').forEach((t) => t.classList.toggle('active', t.dataset.plat === p));
+  renderGames();
+}
+
+function goGames(p) {
+  setGamesPlatform(p);
+  const sec = el('games');
+  if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth' });
 }
 
 function renderGames() {
   const grid = el('gamesGrid');
   if (!grid) return;
-  grid.innerHTML = GAMES_APPS.map((g, i) => `
-    <article class="product-card" style="--d:${(i % 4) * 0.07}s">
-      <div class="pc-art">
-        ${artSvg(g.art)}
-        ${g.badge ? `<span class="pc-badge">${g.badge}</span>` : ''}
-        <span class="pc-sku">${g.id.toUpperCase()}</span>
-      </div>
-      <div class="pc-body">
-        <h3>${esc(g.name)}</h3>
-        <p class="pc-desc">${esc(g.desc)}</p>
-        <div class="pc-foot">
-          <strong class="price">${fmt(g.price)}</strong>
-          <button class="add-btn btn-primary" onclick="addGameToCart('${g.id}')">${PLUS_SVG} أضف للسلة</button>
-        </div>
-      </div>
-    </article>`).join('');
+  const list = GAMES_APPS.filter((g) => gamesPlatform === 'all' || g.platform === gamesPlatform);
+  grid.innerHTML = list.map((g, i) => cardHtml({
+    art: artSvg(g.art), badge: g.badge, sku: g.id.toUpperCase(),
+    name: g.name, desc: g.desc, priceHtml: fmt(g.price), delay: (i % 4) * 0.07,
+    action: `addGameToCart('${g.id}')`,
+  })).join('');
+}
+
+/* ================= أحدث المنشورات (الرئيسية) ================= */
+function renderLatest() {
+  const grid = el('latestGrid');
+  if (!grid) return;
+  const spots = [
+    { kind: 'offer', id: 'p10' },
+    { kind: 'product', id: 'p11' },
+    { kind: 'game', id: 'g1' },
+    { kind: 'offer', id: 'p17' },
+    { kind: 'product', id: 'p16' },
+    { kind: 'game', id: 'g8' },
+    { kind: 'product', id: 'p13' },
+    { kind: 'product', id: 'p1' },
+  ];
+  grid.innerHTML = spots.map((sp, i) => {
+    const delay = (i % 4) * 0.07;
+    if (sp.kind === 'offer') {
+      const o = OFFERS.find((x) => x.id === sp.id);
+      const p = PRODUCTS.find((x) => x.id === sp.id);
+      return cardHtml({
+        art: artSvg(p.art), badge: 'خصم ' + o.pct + '%', tag: 'من العروض', sku: 'OFFER-' + p.id.toUpperCase(),
+        name: p.name, desc: p.desc,
+        priceHtml: `<span class="old-price">${fmt(p.price)}</span>${fmt(offerPrice(p, o.pct))}`,
+        delay, action: `addOfferToCart('${p.id}')`,
+      });
+    }
+    if (sp.kind === 'game') {
+      const g = GAMES_APPS.find((x) => x.id === sp.id);
+      return cardHtml({
+        art: artSvg(g.art), badge: g.badge, tag: 'ألعاب وبرامج', sku: g.id.toUpperCase(),
+        name: g.name, desc: g.desc, priceHtml: fmt(g.price),
+        delay, action: `addGameToCart('${g.id}')`,
+      });
+    }
+    const p = PRODUCTS.find((x) => x.id === sp.id);
+    return cardHtml({
+      art: artSvg(p.art), badge: p.cond === 'used' ? 'مستعمل' : p.badge, tag: 'من المتجر',
+      sku: 'DT-' + (101 + PRODUCTS.findIndex((x) => x.id === p.id)),
+      name: p.name, desc: p.desc, priceHtml: fmt(p.price),
+      delay, action: `addToCart('${p.id}')`,
+    });
+  }).join('');
 }
 
 /* ================= تجميعة PC ================= */
@@ -708,6 +867,7 @@ function init() {
   renderProducts();
   renderOffers();
   renderGames();
+  renderLatest();
   renderBuilder();
   renderCart();
   renderAuthArea();
@@ -716,15 +876,6 @@ function init() {
   initReveal();
   initCounters();
   initHeaderScroll();
-
-  el('categoryTabs').addEventListener('click', (e) => {
-    const btn = e.target.closest('.tab');
-    if (!btn) return;
-    document.querySelectorAll('.tab').forEach((t) => t.classList.remove('active'));
-    btn.classList.add('active');
-    activeFilter = btn.dataset.filter;
-    renderProducts();
-  });
 
   el('cartBtn').addEventListener('click', openCart);
   el('closeCartBtn').addEventListener('click', closeCart);
