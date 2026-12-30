@@ -108,6 +108,16 @@
                 <div class="tabs" id="groupTabs"></div>
                 <div class="tabs sub-tabs" id="condTabs"></div>
                 <div class="tabs sub-tabs" id="typeTabs"></div>
+                <div class="store-tools">
+                    <input type="search" id="storeSearch" placeholder="ابحث بالاسم… مثال: بلايستيشن، شاشة، HP" oninput="setStoreSearch(this.value)" aria-label="بحث في المنتجات">
+                    <select id="storeSort" onchange="setStoreSort(this.value)" aria-label="ترتيب المنتجات">
+                        <option value="def">الترتيب الافتراضي</option>
+                        <option value="low">السعر: من الأقل للأعلى</option>
+                        <option value="high">السعر: من الأعلى للأقل</option>
+                        <option value="name">الاسم أ - ي</option>
+                    </select>
+                </div>
+                <p class="result-count" id="resultCount"></p>
             </div>
             <div class="grid" id="productsGrid"></div>
         </div>

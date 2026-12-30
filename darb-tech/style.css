@@ -191,7 +191,6 @@ section[id], footer[id] { scroll-margin-top: 84px; }
   position: relative; display: inline-flex; align-items: baseline; gap: 7px;
   font-weight: 800; font-size: 15.5px; color: var(--txt); padding: 6px 2px; transition: color .2s;
 }
-.nav-links a i { font-style: normal; font-size: 11px; font-weight: 900; color: var(--wave); letter-spacing: 1px; direction: ltr; }
 .nav-links a::after {
   content: ''; position: absolute; bottom: 0; inset-inline-start: 0; height: 2px; width: 0;
   background: var(--wave); box-shadow: 0 0 10px var(--wave); transition: width .25s;
@@ -913,3 +912,28 @@ section[id], footer[id] { scroll-margin-top: 84px; }
 .build-cta-tx small { font-size: 13.5px; color: #cfe6ff; font-weight: 600; line-height: 1.7; }
 .build-btn { flex: none; background: #fff; color: #0030c9; font-weight: 900; padding: 11px 22px; clip-path: var(--chamfer-sm); }
 @media (max-width: 640px) { .build-cta { flex-wrap: wrap; } .build-btn { margin-inline-start: auto; } }
+
+/* ===== أدوات بحث وترتيب المتجر ===== */
+.store-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.store-tools input[type="search"] {
+  flex: 1; min-width: 220px; max-width: 400px; padding: 10px 16px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--txt);
+  font: inherit; font-size: 14px; clip-path: var(--chamfer-sm);
+}
+.store-tools input[type="search"]:focus { outline: 2px solid var(--azure-2); outline-offset: 1px; }
+.store-tools select {
+  padding: 10px 14px; border: 1px solid var(--line); background: var(--panel);
+  color: var(--txt); font: inherit; font-size: 14px; font-weight: 700;
+  cursor: pointer; clip-path: var(--chamfer-sm);
+}
+.result-count { color: var(--mut); font-size: 13.5px; font-weight: 700; }
+
+/* ===== تحسينات وصول وتنقّل ===== */
+section[id] { scroll-margin-top: 120px; }
+:focus-visible { outline: 2px solid var(--azure-2); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}

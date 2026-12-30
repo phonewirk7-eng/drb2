@@ -217,6 +217,8 @@ let storeCond = 'all';
 let storeType = 'all';
 let offersCat = 'all';
 let gamesPlatform = 'all';
+let storeSearch = '';
+let storeSort = 'def';
 
 function cardHtml(o) {
   return `
@@ -265,6 +267,8 @@ function renderStoreTabs() {
 function setStoreGroup(g) { storeGroup = g; storeCond = 'all'; storeType = 'all'; renderProducts(); }
 function setStoreCond(c) { storeCond = c; renderProducts(); }
 function setStoreType(t) { storeType = t; renderProducts(); }
+function setStoreSearch(v) { storeSearch = v; renderProducts(); }
+function setStoreSort(v) { storeSort = v; renderProducts(); }
 
 function goStore(group, cond, type) {
   const g = group || 'device';
@@ -272,6 +276,9 @@ function goStore(group, cond, type) {
   const t = type || 'all';
   if (el('store')) {
     storeGroup = g; storeCond = c; storeType = t;
+    storeSearch = ''; storeSort = 'def';
+    const si = el('storeSearch'); if (si) si.value = '';
+    const ss = el('storeSort'); if (ss) ss.value = 'def';
     renderProducts();
     const sec = el('store');
     if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth' });
@@ -284,25 +291,37 @@ function renderProducts() {
   const grid = el('productsGrid');
   if (!grid) return;
   renderStoreTabs();
+  const q = storeSearch.trim();
   let html = '';
+  let count = 0;
   if (storeGroup === 'parts') {
-    let i = 0;
+    let items = [];
     PART_CATEGORIES.forEach((cat) => {
       if (storeType !== 'all' && cat.key !== storeType) return;
-      cat.options.forEach((o) => {
-        html += cardHtml({
-          art: partSvg(cat.icon), badge: cat.label, sku: o.id.toUpperCase(),
-          name: o.name, desc: cat.label + ' أصلية · بضمان الفرع',
-          priceHtml: fmt(o.price), delay: (i++ % 4) * 0.07,
-          action: `addPartToCart('${cat.key}','${o.id}')`,
-        });
-      });
+      cat.options.forEach((o) => items.push({ cat, o }));
     });
+    if (q) items = items.filter((it) => (it.o.name + ' ' + it.cat.label).includes(q));
+    if (storeSort === 'low') items.sort((a, b) => a.o.price - b.o.price);
+    if (storeSort === 'high') items.sort((a, b) => b.o.price - a.o.price);
+    if (storeSort === 'name') items.sort((a, b) => a.o.name.localeCompare(b.o.name, 'ar'));
+    count = items.length;
+    html = items.map((it, i) => cardHtml({
+      art: partSvg(it.cat.icon), badge: it.cat.label, sku: it.o.id.toUpperCase(),
+      name: it.o.name, desc: it.cat.label + ' أصلية · بضمان الفرع',
+      priceHtml: fmt(it.o.price), delay: (i % 4) * 0.07,
+      action: `addPartToCart('${it.cat.key}','${it.o.id}')`,
+    })).join('');
+    if (!count) html = '<p class="empty-note">لا توجد قطع مطابقة لبحثك — جرّب كلمة أخرى.</p>';
   } else {
-    const list = PRODUCTS.filter((p) =>
+    let list = PRODUCTS.filter((p) =>
       p.group === storeGroup &&
       (storeGroup !== 'device' || storeCond === 'all' || p.cond === storeCond) &&
       (storeType === 'all' || p.type === storeType));
+    if (q) list = list.filter((p) => (p.name + ' ' + p.desc).includes(q));
+    if (storeSort === 'low') list = [...list].sort((a, b) => a.price - b.price);
+    if (storeSort === 'high') list = [...list].sort((a, b) => b.price - a.price);
+    if (storeSort === 'name') list = [...list].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+    count = list.length;
     html = list.map((p, i) => cardHtml({
       art: artSvg(p.art),
       badge: p.cond === 'used' ? 'مستعمل' : p.badge,
@@ -310,11 +329,12 @@ function renderProducts() {
       name: p.name, desc: p.desc, priceHtml: fmt(p.price), delay: (i % 4) * 0.07,
       action: `addToCart('${p.id}')`,
     })).join('');
-    if (!list.length) html = '<p class="empty-note">لا توجد منتجات مصنفة هنا حالياً — كلمنا ونجيبوهالك من الفرع.</p>';
+    if (!count) html = '<p class="empty-note">' + (q ? 'لا نتائج مطابقة لـ«' + esc(q) + '» — جرّب كلمة أخرى.' : 'لا توجد منتجات مصنفة هنا حالياً — كلمنا ونجيبوهالك من الفرع.') + '</p>';
   }
   grid.innerHTML = html;
+  const rc = el('resultCount');
+  if (rc) rc.textContent = 'يظهر ' + count + (storeGroup === 'parts' ? ' قطعة' : ' منتج');
 }
-
 function addPartToCart(catKey, optId) {
   const cat = PART_CATEGORIES.find((c) => c.key === catKey);
   const o = cat && cat.options.find((x) => x.id === optId);
