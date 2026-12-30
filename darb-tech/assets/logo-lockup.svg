@@ -10,8 +10,8 @@
   <rect width="480" height="330" rx="18" fill="url(#bg)"/>
   <!-- رمز الشعار الرسمي (مأخوذ من البطاقة الرسمية ومُعاد رسمه كمتجهات) -->
   <g transform="translate(164,44) scale(0.55)" fill="#ffffff">
-    <polygon points="2,2 125,2 128,141 68,205 60,64 3,64"/>
-    <polygon points="145,2 275,12 146,128"/>
+    <polygon points="121,0 0,0 0,65 56,67 56,212 121,152"/>
+    <polygon points="136,126 275,0 136,0"/>
   </g>
   <text x="240" y="232" text-anchor="middle" font-family="Cairo, 'IBM Plex Sans Arabic', sans-serif" font-size="46" font-weight="800" fill="#ffffff">شركة درب تقنية</text>
   <text x="240" y="272" text-anchor="middle" font-family="Cairo, 'IBM Plex Sans Arabic', sans-serif" font-size="23" font-weight="600" fill="#bcd8ea">للحاسبات وأنظمة الحماية</text>
