@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درب التقنيات | للحاسبات وأنظمة الحماية</title>
+    <meta name="description" content="متجر درب التقنيات — حواسب، تجميعات PC احترافية، وكاميرات مراقبة. احجز بعربون 20% فقط.">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- ===== الشريط العلوي ===== -->
+    <header class="navbar">
+        <a class="brand" href="#top">
+            <span class="brand-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+            </span>
+            <span class="brand-text">
+                <strong>درب التقنيات</strong>
+                <small>للحاسبات وأنظمة الحماية</small>
+            </span>
+        </a>
+        <nav class="nav-links">
+            <a href="#store">المتجر</a>
+            <a href="#builder">تجميعة PC</a>
+            <a href="#reservations">حجوزاتي</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="icon-btn" id="cartBtn" aria-label="سلة التسوق">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <div id="authArea"></div>
+        </div>
+    </header>
+
+    <!-- ===== الواجهة الرئيسية ===== -->
+    <section class="hero" id="top">
+        <div class="hero-inner">
+            <span class="hero-tag">متجر تقني متكامل</span>
+            <h1>تجميعات احترافية<br>وأنظمة حماية متكاملة</h1>
+            <p>حواسب جاهزة، تجميعات PC تُبنى حسب طلبك، وكاميرات مراقبة بأحدث التقنيات — احجز الآن وادفع عربون 20% فقط.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#store">تصفح المتجر</a>
+                <a class="btn btn-ghost" href="#builder">ابنِ تجميعتك</a>
+            </div>
+            <div class="hero-features">
+                <div>🛡️ ضمان معتمد</div>
+                <div>🚚 توصيل سريع</div>
+                <div>💳 حجز بعربون 20%</div>
+                <div>🔧 دعم فني متواصل</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== المتجر ===== -->
+    <section class="section" id="store">
+        <div class="section-head">
+            <h2>المتجر</h2>
+            <p>حواسب وكاميرات مراقبة مختارة بعناية</p>
+        </div>
+        <div class="tabs" id="categoryTabs">
+            <button class="tab active" data-filter="all">الكل</button>
+            <button class="tab" data-filter="computers">💻 حواسب</button>
+            <button class="tab" data-filter="cameras">📷 كاميرات مراقبة</button>
+        </div>
+        <div class="grid" id="productsGrid"></div>
+    </section>
+
+    <!-- ===== تجميعة PC ===== -->
+    <section class="section section-alt" id="builder">
+        <div class="section-head">
+            <h2>تجميعة PC مخصصة</h2>
+            <p>اختر القطع وسيُحتسب الإجمالي مباشرة</p>
+        </div>
+        <div class="builder-layout">
+            <div class="builder-parts" id="builderParts"></div>
+            <aside class="builder-summary">
+                <h3>ملخص التجميعة</h3>
+                <ul id="buildSummaryList"></ul>
+                <div class="summary-total">
+                    <span>الإجمالي</span>
+                    <strong id="buildTotal">0 د.ل</strong>
+                </div>
+                <button class="btn btn-primary btn-block" id="addBuildBtn">أضف التجميعة إلى السلة</button>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ===== حجوزاتي ===== -->
+    <section class="section" id="reservations">
+        <div class="section-head">
+            <h2>حجوزاتي</h2>
+            <p>تابع حالة حجوزاتك وعربونك</p>
+        </div>
+        <div id="reservationsList"></div>
+    </section>
+
+    <!-- ===== التذييل ===== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <strong>درب التقنيات</strong>
+                <p>للحاسبات وأنظمة الحماية — بنغازي، ليبيا</p>
+            </div>
+            <div class="footer-links">
+                <a href="#store">المتجر</a>
+                <a href="#builder">تجميعة PC</a>
+                <a href="#reservations">حجوزاتي</a>
+            </div>
+            <p class="demo-note" id="demoNote"></p>
+        </div>
+    </footer>
+
+    <!-- ===== سلة التسوق ===== -->
+    <div class="overlay" id="overlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="drawer-head">
+            <h3>سلة التسوق</h3>
+            <button class="icon-btn" id="closeCartBtn" aria-label="إغلاق">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-foot">
+            <div class="summary-total">
+                <span>الإجمالي</span>
+                <strong id="cartTotal">0 د.ل</strong>
+            </div>
+            <button class="btn btn-primary btn-block" id="checkoutBtn">إتمام الحجز</button>
+        </div>
+    </aside>
+
+    <!-- ===== نافذة الحجز ===== -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>إتمام الحجز</h3>
+                <button class="icon-btn" data-close="checkoutModal" aria-label="إغلاق">✕</button>
+            </div>
+            <form id="checkoutForm">
+                <label>الاسم الكامل
+                    <input type="text" id="customerName" required placeholder="مثال: محمد علي">
+                </label>
+                <label>رقم الهاتف
+                    <input type="tel" id="customerPhone" required placeholder="09xxxxxxxx" dir="ltr">
+                </label>
+                <label>ملاحظات (اختياري)
+                    <textarea id="customerNotes" rows="2" placeholder="أي تفاصيل إضافية..."></textarea>
+                </label>
+                <div class="checkout-summary" id="checkoutSummary"></div>
+                <label class="upload-box" id="uploadBox">
+                    <input type="file" id="receiptInput" accept="image/*" hidden>
+                    <span id="uploadHint">📎 أرفق صورة إيصال التحويل المصرفي (العربون 20%)</span>
+                    <img id="receiptPreview" alt="معاينة الإيصال" hidden>
+                </label>
+                <button type="submit" class="btn btn-primary btn-block">تأكيد الحجز</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== نافذة الدخول ===== -->
+    <div class="modal" id="authModal">
+        <div class="modal-card modal-card-sm">
+            <div class="modal-head">
+                <h3>تسجيل الدخول</h3>
+                <button class="icon-btn" data-close="authModal" aria-label="إغلاق">✕</button>
+            </div>
+            <div id="authModalBody"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
