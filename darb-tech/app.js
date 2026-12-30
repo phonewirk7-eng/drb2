@@ -29,6 +29,12 @@ const ART_PATHS = {
   ptz: '<path d="M16 18h36"/><path d="M52 18v12"/><circle cx="56" cy="48" r="19"/><circle cx="56" cy="48" r="7.5"/><rect x="40" y="65" width="32" height="8" rx="2"/><path d="M86 34a15 15 0 0 1 0 28M95 28a23 23 0 0 1 0 40"/>',
   recorder: '<rect x="15" y="27" width="90" height="42" rx="4"/><circle cx="29" cy="48" r="5.5"/><path d="M45 39h48M45 49h30M45 59h40"/><path d="M25 69v7M95 69v7"/>',
   kit: '<rect x="14" y="15" width="32" height="17" rx="6"/><circle cx="48" cy="23.5" r="6.5"/><rect x="74" y="15" width="32" height="17" rx="6"/><circle cx="72" cy="23.5" r="6.5"/><rect x="22" y="50" width="76" height="28" rx="3"/><path d="M32 60h40M32 69h26"/><circle cx="90" cy="64" r="3"/>',
+  gamepad: '<rect x="14" y="30" width="92" height="42" rx="21"/><path d="M34 44v14M27 51h14"/><circle cx="84" cy="46" r="3.4"/><circle cx="93" cy="56" r="3.4"/>',
+  disc: '<circle cx="60" cy="45" r="30"/><circle cx="60" cy="45" r="9"/><path d="M40 26a30 30 0 0 1 16-9"/>',
+  apps: '<rect x="24" y="14" width="28" height="28" rx="6"/><rect x="64" y="14" width="28" height="28" rx="6"/><rect x="24" y="52" width="28" height="28" rx="6"/><rect x="64" y="52" width="28" height="28" rx="6"/>',
+  shield: '<path d="M60 12l30 10v24c0 18-12 30-30 38C42 76 30 64 30 46V22z"/><path d="M46 46l10 10 18-20"/>',
+  code: '<rect x="16" y="20" width="88" height="52" rx="6"/><path d="M44 36l-14 10 14 10M76 36l14 10-14 10M66 32l-12 28"/>',
+  sub: '<path d="M24 66l8-34 16 18 12-24 12 24 16-18 8 34z"/><path d="M24 78h72"/>',
 };
 const PART_PATHS = {
   cpu: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><rect x="10.2" y="10.2" width="3.6" height="3.6"/><path d="M9.5 7V3.8M14.5 7V3.8M9.5 20.2V17M14.5 20.2V17M7 9.5H3.8M7 14.5H3.8M20.2 9.5H17M20.2 14.5H17"/>',
@@ -65,6 +71,22 @@ const PRODUCTS = [
   { id: 'p7', name: 'نظام مراقبة 4 كاميرات + جهاز DVR', category: 'cameras', price: 1850, art: 'kit', badge: 'عرض خاص', desc: '4 كاميرات 1080p · جهاز تسجيل 4 قنوات · هارد 1TB' },
   { id: 'p8', name: 'كاميرا PTZ متحركة 360°', category: 'cameras', price: 680, art: 'ptz', desc: 'دوران 360° · تقريب بصري · تتبع تلقائي للحركة' },
   { id: 'p9', name: 'جهاز تسجيل NVR — 8 قنوات', category: 'cameras', price: 1150, art: 'recorder', desc: 'تسجيل 8 قنوات IP · دعم حتى 4K · منفذ HDMI' },
+];
+
+const OFFERS = [
+  { id: 'p1', pct: 20 },
+  { id: 'p5', pct: 25 },
+  { id: 'p7', pct: 15 },
+  { id: 'p8', pct: 20 },
+];
+
+const GAMES_APPS = [
+  { id: 'g1', name: 'لعبة FC 26 — بلايستيشن 5', price: 290, art: 'gamepad', badge: 'الأكثر طلباً', desc: 'الإصدار الكامل على قرص · تعليق عربي' },
+  { id: 'g2', name: 'لعبة GTA VI — طلب مسبق', price: 350, art: 'disc', badge: 'طلب مسبق', desc: 'يوصلك عند الإصدار · نسخة قرص كاملة' },
+  { id: 'g3', name: 'اشتراك PlayStation Plus — 12 شهر', price: 180, art: 'sub', desc: 'حساب رسمي · تفعيل فوري على حسابك' },
+  { id: 'g4', name: 'مايكروسوفت أوفيس 2024', price: 420, art: 'apps', badge: 'ترخيص دائم', desc: 'Word وExcel وPowerPoint · تثبيت عن بُعد' },
+  { id: 'g5', name: 'ويندوز 11 برو — ترخيص أصلي', price: 480, art: 'code', desc: 'مفتاح رسمي · تفعيل مدى الحياة' },
+  { id: 'g6', name: 'مضاد فيروسات Kaspersky — سنة', price: 140, art: 'shield', desc: 'جهاز واحد · حماية كاملة وتحديثات' },
 ];
 
 const PART_CATEGORIES = [
@@ -176,6 +198,76 @@ function renderProducts() {
       </div>
     </article>`;
   }).join('');
+}
+
+/* ================= العروض وألعاب وبرامج ================= */
+function offerPrice(p, pct) { return Math.round((p.price * (1 - pct / 100)) / 5) * 5; }
+
+function addCartItem(key, name, price, icon, details, msg) {
+  const found = cart.find((i) => i.key === key);
+  if (found) found.qty++;
+  else cart.push({ key, name, price, qty: 1, icon, details: details || [] });
+  saveCart(); renderCart();
+  toast(msg || 'تمت الإضافة إلى السلة ✓');
+}
+
+function addOfferToCart(id) {
+  const o = OFFERS.find((x) => x.id === id);
+  const p = PRODUCTS.find((x) => x.id === id);
+  if (!o || !p) return;
+  addCartItem(id + '-offer', p.name, offerPrice(p, o.pct), p.art, [p.desc, 'سعر عرض الأسبوع — خصم ' + o.pct + '%']);
+}
+
+function addGameToCart(id) {
+  const g = GAMES_APPS.find((x) => x.id === id);
+  if (!g) return;
+  addCartItem(g.id, g.name, g.price, g.art, [g.desc]);
+}
+
+function renderOffers() {
+  const grid = el('offersGrid');
+  if (!grid) return;
+  grid.innerHTML = OFFERS.map((o, i) => {
+    const p = PRODUCTS.find((x) => x.id === o.id);
+    const op = offerPrice(p, o.pct);
+    return `
+    <article class="product-card" style="--d:${i * 0.07}s">
+      <div class="pc-art">
+        ${artSvg(p.art)}
+        <span class="pc-badge">خصم ${o.pct}%</span>
+        <span class="pc-sku">OFFER-${o.id.toUpperCase()}</span>
+      </div>
+      <div class="pc-body">
+        <h3>${esc(p.name)}</h3>
+        <p class="pc-desc">${esc(p.desc)}</p>
+        <div class="pc-foot">
+          <strong class="price"><span class="old-price">${fmt(p.price)}</span>${fmt(op)}</strong>
+          <button class="add-btn btn-primary" onclick="addOfferToCart('${p.id}')">${PLUS_SVG} أضف للسلة</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function renderGames() {
+  const grid = el('gamesGrid');
+  if (!grid) return;
+  grid.innerHTML = GAMES_APPS.map((g, i) => `
+    <article class="product-card" style="--d:${(i % 4) * 0.07}s">
+      <div class="pc-art">
+        ${artSvg(g.art)}
+        ${g.badge ? `<span class="pc-badge">${g.badge}</span>` : ''}
+        <span class="pc-sku">${g.id.toUpperCase()}</span>
+      </div>
+      <div class="pc-body">
+        <h3>${esc(g.name)}</h3>
+        <p class="pc-desc">${esc(g.desc)}</p>
+        <div class="pc-foot">
+          <strong class="price">${fmt(g.price)}</strong>
+          <button class="add-btn btn-primary" onclick="addGameToCart('${g.id}')">${PLUS_SVG} أضف للسلة</button>
+        </div>
+      </div>
+    </article>`).join('');
 }
 
 /* ================= تجميعة PC ================= */
@@ -614,6 +706,8 @@ function initHeaderScroll() {
 /* ================= التهيئة ================= */
 function init() {
   renderProducts();
+  renderOffers();
+  renderGames();
   renderBuilder();
   renderCart();
   renderAuthArea();
